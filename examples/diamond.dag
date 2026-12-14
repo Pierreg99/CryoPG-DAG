@@ -1,0 +1,9 @@
+CRYODAG 1
+node a 2
+node b 5
+node c 3
+node d 1
+edge a b
+edge a c
+edge b d
+edge c d

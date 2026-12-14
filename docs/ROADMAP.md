@@ -1,19 +1,19 @@
 # OMEGA — 100 prioritized phases
 
-20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 source is delivered for review; runtime gate is pending. All later waves are planned, not implemented. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
+20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 source provided, runtime gate pending. Waves 03–10 remain planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
 
 ## Wave 01
 
-- [ ] 001 — Repository baseline
-- [ ] 002 — Rust package and lockfile
-- [ ] 003 — Graph data model
-- [ ] 004 — Node identifiers
-- [ ] 005 — Edge validation
-- [ ] 006 — Node and edge ceilings
-- [ ] 007 — Deterministic topological order
-- [ ] 008 — Cycle rejection
-- [ ] 009 — CLI demo
-- [ ] 010 — Regression CI and introductory docs
+- [x] 001 — Repository baseline
+- [x] 002 — Rust package and lockfile
+- [x] 003 — Graph data model
+- [x] 004 — Node identifiers
+- [x] 005 — Edge validation
+- [x] 006 — Node and edge ceilings
+- [x] 007 — Deterministic topological order
+- [x] 008 — Cycle rejection
+- [x] 009 — CLI demo
+- [x] 010 — Regression CI and introductory docs
 
 ## Wave 02
 

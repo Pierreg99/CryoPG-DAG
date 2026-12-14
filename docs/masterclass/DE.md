@@ -10,3 +10,9 @@ Ein DAG ist ein gerichteter Graph ohne Zyklen. A → B bedeutet: A muss vor B ei
 4. In tests/graph.rs das Diamond-Beispiel und den Zyklustest vergleichen.
 
 Der Graph kann vor compile() längere Zyklen enthalten. Bei einem Zyklus wird kein Teilplan ausgegeben. Ein Plan bedeutet keine Task-Ausführung oder Sicherheitsfreigabe. Die Grenzen für Knoten und Kanten sind keine OS-Sandbox.
+
+## Lektion 02 — Graph-IR und kritischer Pfad
+
+CRYODAG 1 ist ein versioniertes UTF-8-Zeilenformat. Knoten erhalten positive ganzzahlige Dauern. Kanten folgen auf Knoten. Der Export sortiert IDs und Kanten deterministisch. Fehler liefern Zeilennummern oder einen geschlossenen Zykluspfad. Die Importgröße ist auf 16 MiB begrenzt.
+
+Übung: `cargo run --locked --offline -- critical < examples/diamond.dag`. Erwartung: Dauer 8, Pfad a → b → d. Das ist ein Abhängigkeitsmodell ohne Ressourcenbeschränkung, keine gemessene Laufzeit. Testnachweis für Lektion 02 steht noch aus. [Spezifikation](../IR-V1.md).

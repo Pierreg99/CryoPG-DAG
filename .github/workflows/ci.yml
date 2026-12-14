@@ -1,4 +1,4 @@
-name: Wave 01 Rust regression
+name: OMEGA Rust regression
 on:
   pull_request:
     branches: [main]
@@ -19,3 +19,8 @@ jobs:
       - run: cargo test --locked --offline --all-targets
       - run: cargo build --locked --offline --release
       - run: cargo run --locked --offline -- demo
+
+      - run: cargo run --locked --offline -- canonical < examples/diamond.dag | diff -u examples/diamond.dag -
+      - run: |
+          printf 'duration 8\na\nb\nd\n' > "$RUNNER_TEMP/critical.expected"
+          cargo run --locked --offline -- critical < examples/diamond.dag | diff -u "$RUNNER_TEMP/critical.expected" -
