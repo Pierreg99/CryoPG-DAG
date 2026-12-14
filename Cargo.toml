@@ -1,0 +1,9 @@
+[package]
+name = "cryopg-dag"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Deterministic bounded directed acyclic graph core"
+publish = false
+
+[dependencies]

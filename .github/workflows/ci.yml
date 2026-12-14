@@ -1,0 +1,21 @@
+name: Wave 01 Rust regression
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: dag-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustc --version && cargo --version
+      - run: cargo test --locked --offline --all-targets
+      - run: cargo build --locked --offline --release
+      - run: cargo run --locked --offline -- demo
