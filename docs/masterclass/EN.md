@@ -44,3 +44,7 @@ The SDKs use the actual compiled Rust core. REST is loopback-only and read-only.
 ## Lesson 09 — Platforms and federation
 
 Platform checks run sequentially. A small WASM ABI calls the Rust core; an Android cross-build does not replace device execution. The neutral federation manifest validates versions and permits only graph analysis. Commands: `docs/WAVE-09.md`.
+
+## Lesson 10 — Benchmark and release acceptance
+
+Measure five samples per graph size with `cargo run --locked --offline --release --example benchmark`. Run stress and mutation tests. Generate two identical source archives; the SBOM covers tracked sources only. A green test run does not replace rights review, OS isolation or production acceptance. Open gates are in `docs/RELEASE-GATE.md`.

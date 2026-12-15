@@ -71,3 +71,21 @@ jobs:
       - run: cargo build --manifest-path platforms/wasm/Cargo.toml --locked --offline --release --target wasm32-unknown-unknown
       - run: node scripts/wasm_smoke.mjs platforms/wasm/target/wasm32-unknown-unknown/release/cryopg_dag_wasm.wasm
       - run: bash scripts/android_build.sh
+
+  release_candidate:
+    needs: cross_targets
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: cargo build --locked --offline --release
+      - run: cargo run --locked --offline --release --example benchmark
+      - run: python3 scripts/release_check.py "$RUNNER_TEMP/cryodag-candidate"
+      - run: python3 -m pip wheel --no-build-isolation --no-deps --no-index --wheel-dir "$RUNNER_TEMP/cryodag-candidate" ./sdk/python
+      - run: npm pack --offline --ignore-scripts --pack-destination "$RUNNER_TEMP/cryodag-candidate" ./sdk/typescript
+      - run: |
+          python3 -m pip install --no-deps --no-index --target "$RUNNER_TEMP/cryodag-installed" "$RUNNER_TEMP/cryodag-candidate/"*.whl
+          PYTHONPATH="$RUNNER_TEMP/cryodag-installed" DAG_BINARY="$PWD/target/release/cryopg-dag" python3 -m unittest discover -s tests_sdk -v
+      - run: sha256sum "$RUNNER_TEMP/cryodag-candidate/"*

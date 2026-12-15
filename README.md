@@ -9,7 +9,7 @@
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 09 engineering preview. Wave 08 passed 97 cumulative tests, browser E2E, release/CLI checks and npm dry run in [CI run 49432460891](../../actions/runs/49432460891). Wave 09 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
+> Wave 10 engineering preview. Wave 09 passed 102 Linux tests, browser E2E, 59 native Windows Rust tests, WASM runtime and Android cross-build in [CI run 49433110570](../../actions/runs/49433110570). Wave 10 CI pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
 
 ## Quickstart
 
@@ -127,6 +127,12 @@ Read-only interfaces use the compiled Rust core. Local REST is loopback-only. MC
 [**Platform guide**](docs/WAVE-09.md) · [**Neutral federation manifest**](federation/manifest.json) · [**WASM ABI**](platforms/wasm)
 
 Sequential Linux, Windows and cross-target checks. Local contract adapter only; native device and remote consumer acceptance remain separate gates.
+
+## Benchmark & Release Candidate
+
+[**Benchmark and packaging guide**](docs/WAVE-10.md) · [**Release gate**](docs/RELEASE-GATE.md)
+
+Bounded benchmark, stress/mutation tests, deterministic source archive and source inventory. Offline SDK candidate packages only. Full security, licensing and release acceptance remain open.
 
 ## Status / Stand
 

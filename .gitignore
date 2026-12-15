@@ -6,3 +6,6 @@ __pycache__/
 *.sqlite-shm
 
 /platforms/wasm/target/
+
+*.egg-info/
+/sdk/python/build/

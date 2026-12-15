@@ -44,3 +44,7 @@ Die SDKs verwenden den echten kompilierten Rust-Kern. REST ist auf Loopback und 
 ## Lektion 09 — Plattformen und Federation
 
 Die Plattformprüfung arbeitet sequenziell. Ein kleiner WASM-ABI ruft den Rust-Kern auf; Android-Cross-Builds ersetzen keinen Gerätetest. Das neutrale Federation-Manifest prüft Versionen und erlaubt ausschließlich Graphanalyse. Befehle: `docs/WAVE-09.md`.
+
+## Lektion 10 — Benchmark und Release-Abnahme
+
+Miss fünf Proben je Graphgröße mit `cargo run --locked --offline --release --example benchmark`. Prüfe Stress- und Mutationstests. Erzeuge zwei identische Quellarchive; die SBOM erfasst nur versionierte Quellen. Ein grüner Testlauf ersetzt keine Rechteprüfung, OS-Isolation oder Produktionsfreigabe. Die offenen Prüfpunkte stehen in `docs/RELEASE-GATE.md`.
