@@ -143,3 +143,6 @@ impl Graph {
 
 /// Versioned graph interchange and analysis.
 pub mod ir;
+
+/// Bounded, deterministic task scheduling and trusted in-process adapters.
+pub mod scheduler;

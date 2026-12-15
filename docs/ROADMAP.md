@@ -1,6 +1,6 @@
 # OMEGA — 100 prioritized phases
 
-20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 source provided, runtime gate pending. Waves 03–10 remain planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
+20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 scheduler source delivered for CI; full hard timeout/cancellation and process isolation remain open. Waves 04–10 remain planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
 
 ## Wave 01
 
@@ -17,16 +17,16 @@
 
 ## Wave 02
 
-- [ ] 011 — Versioned graph IR
-- [ ] 012 — Canonical serialization
-- [ ] 013 — Schema validation
-- [ ] 014 — IR roundtrip
-- [ ] 015 — Graph compiler diagnostics
-- [ ] 016 — Cycle witness
-- [ ] 017 — Graph import
-- [ ] 018 — Graph export
-- [ ] 019 — Critical-path analysis
-- [ ] 020 — Compiler regression
+- [x] 011 — Versioned graph IR
+- [x] 012 — Canonical serialization
+- [x] 013 — Schema validation
+- [x] 014 — IR roundtrip
+- [x] 015 — Graph compiler diagnostics
+- [x] 016 — Cycle witness
+- [x] 017 — Graph import
+- [x] 018 — Graph export
+- [x] 019 — Critical-path analysis
+- [x] 020 — Compiler regression
 
 ## Wave 03
 

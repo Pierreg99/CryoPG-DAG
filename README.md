@@ -9,7 +9,7 @@
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 02 engineering preview. Wave 01 passed 13 tests, release build and demo in [CI run 49420885806](../../actions/runs/49420885806). Wave 02 runtime acceptance is pending. No task execution, sandbox, external provider or production release is claimed.
+> Wave 03 engineering preview. Wave 01 and 02 passed 30 cumulative tests, release build and CLI checks in [CI run 49421726752](../../actions/runs/49421726752). Wave 03 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
 
 ## Quickstart
 
@@ -57,6 +57,24 @@ flowchart LR
   C --> D[Canonical export]
   C --> E[Critical path]
   B --> F[Diagnostic]
+```
+
+## Scheduler / Runtime
+
+<img src="assets/scheduler.svg" width="56" alt="Scheduler">
+
+[**Wave 03 contract / evidence**](docs/WAVE-03.md) · [**Runtime tests**](tests/scheduler.rs)
+
+Deterministic priority queue, bounded leases, dependency failure propagation, retry delays and trusted in-process parallel callbacks. Cancellation and deadlines are acknowledgement-based, not hard termination.
+
+```mermaid
+flowchart LR
+  P[Pending] --> R[Running]
+  R --> S[Succeeded]
+  R --> F[Failed]
+  R --> C[Cancelled]
+  R --> P
+  P --> B[Blocked]
 ```
 
 ## Status / Stand

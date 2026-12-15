@@ -16,3 +16,7 @@ Der Graph kann vor compile() längere Zyklen enthalten. Bei einem Zyklus wird ke
 CRYODAG 1 ist ein versioniertes UTF-8-Zeilenformat. Knoten erhalten positive ganzzahlige Dauern. Kanten folgen auf Knoten. Der Export sortiert IDs und Kanten deterministisch. Fehler liefern Zeilennummern oder einen geschlossenen Zykluspfad. Die Importgröße ist auf 16 MiB begrenzt.
 
 Übung: `cargo run --locked --offline -- critical < examples/diamond.dag`. Erwartung: Dauer 8, Pfad a → b → d. Das ist ein Abhängigkeitsmodell ohne Ressourcenbeschränkung, keine gemessene Laufzeit. Testnachweis für Lektion 02 steht noch aus. [Spezifikation](../IR-V1.md).
+
+## Lektion 03 — Scheduler
+
+Eine Lease reserviert einen Slot bis zur bestätigten Beendigung. Prioritäten werden absteigend, IDs bei Gleichstand aufsteigend sortiert. Fehler blockieren Nachfolger; Wiederholungen sind begrenzt. Zeitüberschreitung und Abbruch beenden keine fremden Threads. Der vertrauenswürdige Callback-Adapter führt echte Threads aus und wartet auf deren Abschluss. Keine OS-Sandbox. Übung: `cargo test --locked --offline --test scheduler`. CI-Nachweis steht aus.
