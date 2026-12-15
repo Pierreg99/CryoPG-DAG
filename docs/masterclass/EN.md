@@ -24,3 +24,7 @@ A lease retains its slot until acknowledged completion. Priority is descending; 
 ## Lesson 04 — Agent and proof graphs
 
 Every work task needs an allowed capability and a direct approval predecessor. Approval is checked again before the callback. Proofs use trusted axioms and explicit Horn rules; each derivation requires exactly its verified premises. Provenance stores the rule and parent nodes. No external agent or general theorem prover. Exercise: `cargo test --locked --offline --test agent_proof`.
+
+## Lesson 05 — Persistent state
+
+SQLite commits a state transition and event in one transaction. Revision checks reject stale writes; identical events are idempotent. A checkpoint includes a SHA-256 checksum. Recovery compares replay with stored state; running tasks remain unresolved and are not automatically restarted. Exercise: `python3 -m unittest discover -s tests_py -v`. Rust integration and PostgreSQL remain open.

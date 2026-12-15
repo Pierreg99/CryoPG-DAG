@@ -1,6 +1,6 @@
 # OMEGA — 100 prioritized phases
 
-20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 local agent/proof source delivered, CI pending. Waves 05–10 remain planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
+20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 CI accepted (56 tests; run 49431228273), 8 phases accepted and 2 partial (033, 039). Wave 05 SQLite reference adapter source delivered; Rust scheduler integration and PostgreSQL remain open. Waves 06–10 remain planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
 
 ## Wave 01
 
@@ -43,16 +43,16 @@
 
 ## Wave 04
 
-- [ ] 031 — Agent task contract
-- [ ] 032 — Agent capability manifest
-- [ ] 033 — Agent DAG dispatch
-- [ ] 034 — Approval nodes
-- [ ] 035 — Reasoning graph contract
-- [ ] 036 — Proof node schema
-- [ ] 037 — Proof verification
-- [ ] 038 — Provenance records
-- [ ] 039 — Symbolic adapter
-- [ ] 040 — Agent and proof tests
+- [x] 031 — Agent task contract
+- [x] 032 — Agent capability manifest
+- [ ] 033 — Agent DAG dispatch (partial: local implementation verified)
+- [x] 034 — Approval nodes
+- [x] 035 — Reasoning graph contract
+- [x] 036 — Proof node schema
+- [x] 037 — Proof verification
+- [x] 038 — Provenance records
+- [ ] 039 — Symbolic adapter (partial: local implementation verified)
+- [x] 040 — Agent and proof tests
 
 ## Wave 05
 

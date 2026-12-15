@@ -24,3 +24,5 @@ jobs:
       - run: |
           printf 'duration 8\na\nb\nd\n' > "$RUNNER_TEMP/critical.expected"
           cargo run --locked --offline -- critical < examples/diamond.dag | diff -u "$RUNNER_TEMP/critical.expected" -
+
+      - run: python3 -m unittest discover -s tests_py -v

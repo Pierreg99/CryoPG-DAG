@@ -24,3 +24,7 @@ Eine Lease reserviert einen Slot bis zur bestätigten Beendigung. Prioritäten w
 ## Lektion 04 — Agenten- und Beweisgraphen
 
 Jede Arbeitsaufgabe benötigt eine erlaubte Fähigkeit und einen direkten Genehmigungsvorgänger. Die Genehmigung wird vor dem Callback erneut geprüft. Ein Beweis verwendet vertrauenswürdige Axiome und explizite Horn-Regeln; jede Ableitung muss exakt ihre verifizierten Voraussetzungen besitzen. Herkunftsdaten speichern Regel und Elternknoten. Kein externer Agent, keine allgemeine Beweismaschine. Übung: `cargo test --locked --offline --test agent_proof`.
+
+## Lektion 05 — Persistente Zustände
+
+SQLite speichert Zustandsänderung und Ereignis in einer Transaktion. Revisionsprüfung verhindert veraltete Änderungen; identische Ereignisse sind wiederholbar. Der Checkpoint enthält einen SHA-256-Prüfwert. Wiederanlauf vergleicht Journal und gespeicherten Zustand; laufende Aufgaben bleiben ungeklärt und werden nicht automatisch erneut ausgeführt. Übung: `python3 -m unittest discover -s tests_py -v`. Rust-Anbindung und PostgreSQL sind offen.

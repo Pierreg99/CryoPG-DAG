@@ -1,1 +1,6 @@
 /target/
+
+__pycache__/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

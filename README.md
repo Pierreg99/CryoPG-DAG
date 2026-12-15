@@ -9,7 +9,7 @@
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 04 engineering preview. Wave 03 passed 43 cumulative tests and release/CLI checks in [CI run 49430987192](../../actions/runs/49430987192). Hard interruption and isolated adapters remain open. Wave 04 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
+> Wave 05 engineering preview. Wave 04 passed 56 cumulative Rust tests and release/CLI checks in [CI run 49431228273](../../actions/runs/49431228273). Wave 05 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
 
 ## Quickstart
 
@@ -89,6 +89,16 @@ flowchart LR
   C[Trusted axioms] --> D[Rule verification]
   D --> E[Provenance]
 ```
+
+## Persistent Memory
+
+[**SQLite reference adapter**](memory/store.py) · [**Recovery contract**](docs/WAVE-05.md)
+
+```sh
+python3 -m unittest discover -s tests_py -v
+```
+
+Local transactional event journal, deterministic checkpoint, recovery replay and crash tests. Rust scheduler wiring and PostgreSQL remain open.
 
 ## Status / Stand
 
