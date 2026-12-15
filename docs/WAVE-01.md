@@ -17,3 +17,6 @@ This record identifies delivered source, not a passing build. Local rustc/cargo 
 | 010 | regression CI, DE/EN docs, visual assets | configured; runner evidence pending |
 
 No runtime acceptance claimed. Next gate: offline Cargo test and release build, then graph IR. No automatic merge.
+
+## Subsequent CI acceptance
+Run [49420885806](../../actions/runs/49420885806), head 6cb4130ac724c838178c3876ffecb1e53a88c3f4, job 152120678901: 13 passed, 0 failed (2 CLI + 11 graph), release build and CLI demo succeeded. Rust 1.100.1. Main merge 771c4db63e1f7eb0d1253a825f3f5768992cd776 has the same tree as the tested head. Phases 001–010 accepted for their scoped artifacts; no cross-platform or MSRV certification.

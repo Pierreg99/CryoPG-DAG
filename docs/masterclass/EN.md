@@ -10,3 +10,9 @@ A DAG is a directed graph without cycles. A → B means A must be planned before
 4. Compare the diamond and cycle tests in tests/graph.rs.
 
 The graph builder may contain longer cycles before compile(). A cycle never returns a partial plan. A plan is neither task execution nor security approval. Graph size limits are not an OS sandbox.
+
+## Lesson 02 — Graph IR and critical path
+
+CRYODAG 1 is a versioned UTF-8 line format. Nodes have positive integer durations and precede edges. Canonical export sorts IDs and edges. Errors identify lines or return a closed cycle witness. Import is capped at 16 MiB.
+
+Exercise: `cargo run --locked --offline -- critical < examples/diamond.dag`. Expected duration 8, path a → b → d. This is a dependency-only model with unlimited resources, not measured execution time. Lesson 02 runtime acceptance is pending. [Specification](../IR-V1.md).

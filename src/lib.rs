@@ -140,3 +140,6 @@ impl Graph {
         Ok(Plan { order })
     }
 }
+
+/// Versioned graph interchange and analysis.
+pub mod ir;
