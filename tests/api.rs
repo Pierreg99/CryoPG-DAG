@@ -5,7 +5,7 @@ const EX:&str=include_str!("../examples/diamond.dag");
 #[test]
 fn rust_facade(){
     let a=analyze_v1(EX,Limits::default()).unwrap();
-    assert_eq!(a.canonical,EX);assert_eq!(a.order,["a","b","c","d"]);assert_eq!(a.critical.duration,8);
+    assert_eq!(a.canonical,EX.replace("\r\n","\n"));assert_eq!(a.order,["a","b","c","d"]);assert_eq!(a.critical.duration,8);
 }
 #[test]
 fn cli_plan_and_validate_stdin(){
@@ -20,8 +20,10 @@ fn cli_plan_and_validate_stdin(){
 fn explicit_local_file_input(){
     let path=std::env::temp_dir().join(format!("cryodag-{}-{}.dag",std::process::id(),std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
     let mut file=std::fs::OpenOptions::new().create_new(true).write(true).open(&path).unwrap();
-    file.write_all(EX.as_bytes()).unwrap();drop(file);
+    let canonical=EX.replace("\r\n","\n");
+    let crlf=canonical.replace("\n","\r\n");
+    file.write_all(crlf.as_bytes()).unwrap();drop(file);
     let output=Command::new(env!("CARGO_BIN_EXE_cryopg-dag")).args(["canonical","--file"]).arg(&path).output();
     std::fs::remove_file(path).unwrap();let out=output.unwrap();
-    assert!(out.status.success());assert_eq!(out.stdout,EX.as_bytes());
+    assert!(out.status.success());assert_eq!(out.stdout,canonical.as_bytes());
 }

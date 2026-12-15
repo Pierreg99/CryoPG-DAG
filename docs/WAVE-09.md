@@ -12,3 +12,6 @@ cargo build --manifest-path platforms/wasm/Cargo.toml --locked --offline --relea
 node scripts/wasm_smoke.mjs platforms/wasm/target/wasm32-unknown-unknown/release/cryopg_dag_wasm.wasm
 bash scripts/android_build.sh
 ```
+
+## First platform run and corrective action
+Run [49432840196](../../actions/runs/49432840196), head ab6ae89c1b20187ccdb09582272609cfddbda900: Linux regression passed (102 tests plus browser), Windows test job 152162370685 failed two API assertions because Git checkout converted the fixture to CRLF while canonical output correctly used LF. Cross targets skipped. Fix: explicit LF fixture policy and direct CRLF file-input test with LF expected bytes. New CI required; no Windows or cross-target pass claimed yet.
