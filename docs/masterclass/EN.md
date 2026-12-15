@@ -32,3 +32,7 @@ SQLite commits a state transition and event in one transaction. Revision checks 
 ## Lesson 06 — Security boundaries
 
 Only fixed approved actions may start. Atomic reservations bound modeled cost and concurrency. The Linux adapter terminates trusted process groups at deadlines; it is not an OS sandbox. Required isolation is denied rather than degraded. Exercise: `python3 -m unittest discover -s tests_py -v`.
+
+## Lesson 07 — DAG Studio
+
+Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory studio`. Edit nodes and edges, inspect the timeline and export CRYODAG 1. The editor bounds graph size and executes no tasks. Cycles or invalid imports are rejected. Browser check: `python3 scripts/browser_smoke.py`.

@@ -1,6 +1,6 @@
 # OMEGA — 100 prioritized phases
 
-20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 CI accepted (56 tests; run 49431228273), 8 phases accepted and 2 partial (033, 039). Wave 05 CI accepted 68 cumulative tests (run 49431452285), 8 phases accepted in SQLite scope; PostgreSQL and integrated persistence remain open. Wave 06 policy and trusted Linux process adapter source delivered, CI pending. Waves 07–10 planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
+20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 CI accepted (56 tests; run 49431228273), 8 phases accepted and 2 partial (033, 039). Wave 05 CI accepted 68 cumulative tests (run 49431452285), 8 phases accepted in SQLite scope; PostgreSQL and integrated persistence remain open. Wave 06 CI accepted 80 cumulative tests (run 49431738816); 7 phases accepted, 056 partial, 057/058 open. Wave 07 Studio source delivered; browser CI pending. Waves 08–10 planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
 
 ## Wave 01
 
@@ -69,16 +69,16 @@
 
 ## Wave 06
 
-- [ ] 051 — Threat model
-- [ ] 052 — Policy engine
-- [ ] 053 — Capability checks
-- [ ] 054 — Budget reservations
-- [ ] 055 — Quota enforcement
-- [ ] 056 — OS process isolation
+- [x] 051 — Threat model
+- [x] 052 — Policy engine
+- [x] 053 — Capability checks
+- [x] 054 — Budget reservations
+- [x] 055 — Quota enforcement
+- [ ] 056 — OS process isolation (partial: trusted process-group control verified)
 - [ ] 057 — Filesystem isolation
 - [ ] 058 — Network deny policy
-- [ ] 059 — Audit events
-- [ ] 060 — Security adversarial tests
+- [x] 059 — Audit events
+- [x] 060 — Security adversarial tests
 
 ## Wave 07
 

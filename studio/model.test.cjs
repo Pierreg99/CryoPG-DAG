@@ -1,0 +1,12 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const {Graph,MAX_NODES}=require("./model.js");
+const EX="CRYODAG 1\nnode a 2\nnode b 5\nnode c 3\nnode d 1\nedge a b\nedge a c\nedge b d\nedge c d\n";
+test("canonical roundtrip and weighted analysis",()=>{const g=Graph.parse(EX);assert.equal(g.canonical(),EX);assert.deepEqual(g.analyze().critical,["a","b","d"]);assert.equal(g.analyze().duration,"8");});
+test("canonical CRLF and no trailing newline",()=>{assert.equal(Graph.parse("CRYODAG 1\r\nnode b 002\r\nnode a 1\r\nedge a b").canonical(),"CRYODAG 1\nnode a 1\nnode b 2\nedge a b\n");});
+test("reject cycle without mutation",()=>{const g=Graph.parse(EX);assert.throws(()=>g.addEdge("d","a"),/Cycle/);assert.equal(g.canonical(),EX);});
+test("node removal removes incident edges",()=>{const g=Graph.parse(EX);g.removeNode("b");assert.equal(g.edgeCount,2);assert.deepEqual(g.analyze().critical,["a","c","d"]);});
+test("duration edit and edge removal",()=>{const g=Graph.parse(EX);g.updateNode("c","12");assert.equal(g.analyze().duration,"15");g.removeEdge("c","d");assert.equal(g.analyze().duration,"14");});
+test("invalid inputs fail closed",()=>{for(const s of ["CRYODAG 2\n","CRYODAG 1\nnode <bad> 1\n","CRYODAG 1\nnode a 0\n","CRYODAG 1\nnode a 1\nedge a b\n"])assert.throws(()=>Graph.parse(s));});
+test("u64 overflow detected",()=>{const g=Graph.parse("CRYODAG 1\nnode a 18446744073709551615\nnode b 1\nedge a b\n");assert.throws(()=>g.analyze(),/overflow/);});
+test("editor node ceiling",()=>{const g=new Graph();for(let i=0;i<MAX_NODES;i++)g.addNode("n"+i,"1");assert.throws(()=>g.addNode("extra","1"));});

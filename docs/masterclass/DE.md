@@ -32,3 +32,7 @@ SQLite speichert Zustandsänderung und Ereignis in einer Transaktion. Revisionsp
 ## Lektion 06 — Sicherheitsgrenzen
 
 Nur fest konfigurierte und genehmigte Aktionen dürfen starten. Eine atomare Reservierung begrenzt Kostenmodelleinheiten und Parallelität. Der Linux-Adapter beendet vertrauenswürdige Prozessgruppen bei Fristüberschreitung; er ist keine OS-Sandbox. Ist Isolation erforderlich, wird die Ausführung verweigert. Übung: `python3 -m unittest discover -s tests_py -v`.
+
+## Lektion 07 — DAG Studio
+
+Starte lokal `python3 -m http.server 8000 --bind 127.0.0.1 --directory studio`. Bearbeite Knoten und Kanten, prüfe die Zeittabelle und exportiere CRYODAG 1. Der Editor begrenzt die Graphgröße und führt keine Aufgaben aus. Ein Zyklus oder ungültiger Import wird abgewiesen. Browserprüfung: `python3 scripts/browser_smoke.py`.

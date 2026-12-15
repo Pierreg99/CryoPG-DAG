@@ -9,7 +9,7 @@
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 06 engineering preview. Wave 05 passed 68 cumulative Rust/Python tests and release/CLI checks in [CI run 49431452285](../../actions/runs/49431452285). Wave 06 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
+> Wave 07 engineering preview. Wave 06 passed 80 cumulative tests and release/CLI checks in [CI run 49431738816](../../actions/runs/49431738816). Wave 07 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
 
 ## Quickstart
 
@@ -105,6 +105,16 @@ Local transactional event journal, deterministic checkpoint, recovery replay and
 [**Threat model**](docs/WAVE-06.md) · [**Policy and process adapter**](security/runtime.py)
 
 Explicit capability and approval checks, atomic budget reservations, bounded audit and trusted Linux process cancellation. Native isolation is denied when required and unavailable. No untrusted code sandbox.
+
+## DAG Studio
+
+[**Open Studio source**](studio/index.html) · [**Studio guide**](docs/WAVE-07.md)
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory studio
+```
+
+Local graph workspace: add/edit/remove nodes and edges, view SVG and accessible timeline, validate cycles and export canonical IR. No task execution.
 
 ## Status / Stand
 

@@ -26,3 +26,6 @@ jobs:
           cargo run --locked --offline -- critical < examples/diamond.dag | diff -u "$RUNNER_TEMP/critical.expected" -
 
       - run: python3 -m unittest discover -s tests_py -v
+
+      - run: node --test studio/model.test.cjs
+      - run: python3 scripts/browser_smoke.py
