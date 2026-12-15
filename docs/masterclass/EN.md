@@ -28,3 +28,7 @@ Every work task needs an allowed capability and a direct approval predecessor. A
 ## Lesson 05 — Persistent state
 
 SQLite commits a state transition and event in one transaction. Revision checks reject stale writes; identical events are idempotent. A checkpoint includes a SHA-256 checksum. Recovery compares replay with stored state; running tasks remain unresolved and are not automatically restarted. Exercise: `python3 -m unittest discover -s tests_py -v`. Rust integration and PostgreSQL remain open.
+
+## Lesson 06 — Security boundaries
+
+Only fixed approved actions may start. Atomic reservations bound modeled cost and concurrency. The Linux adapter terminates trusted process groups at deadlines; it is not an OS sandbox. Required isolation is denied rather than degraded. Exercise: `python3 -m unittest discover -s tests_py -v`.

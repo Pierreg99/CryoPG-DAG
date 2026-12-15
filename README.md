@@ -9,7 +9,7 @@
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 05 engineering preview. Wave 04 passed 56 cumulative Rust tests and release/CLI checks in [CI run 49431228273](../../actions/runs/49431228273). Wave 05 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
+> Wave 06 engineering preview. Wave 05 passed 68 cumulative Rust/Python tests and release/CLI checks in [CI run 49431452285](../../actions/runs/49431452285). Wave 06 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
 
 ## Quickstart
 
@@ -99,6 +99,12 @@ python3 -m unittest discover -s tests_py -v
 ```
 
 Local transactional event journal, deterministic checkpoint, recovery replay and crash tests. Rust scheduler wiring and PostgreSQL remain open.
+
+## Security & Budget
+
+[**Threat model**](docs/WAVE-06.md) · [**Policy and process adapter**](security/runtime.py)
+
+Explicit capability and approval checks, atomic budget reservations, bounded audit and trusted Linux process cancellation. Native isolation is denied when required and unavailable. No untrusted code sandbox.
 
 ## Status / Stand
 

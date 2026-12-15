@@ -28,3 +28,7 @@ Jede Arbeitsaufgabe benötigt eine erlaubte Fähigkeit und einen direkten Genehm
 ## Lektion 05 — Persistente Zustände
 
 SQLite speichert Zustandsänderung und Ereignis in einer Transaktion. Revisionsprüfung verhindert veraltete Änderungen; identische Ereignisse sind wiederholbar. Der Checkpoint enthält einen SHA-256-Prüfwert. Wiederanlauf vergleicht Journal und gespeicherten Zustand; laufende Aufgaben bleiben ungeklärt und werden nicht automatisch erneut ausgeführt. Übung: `python3 -m unittest discover -s tests_py -v`. Rust-Anbindung und PostgreSQL sind offen.
+
+## Lektion 06 — Sicherheitsgrenzen
+
+Nur fest konfigurierte und genehmigte Aktionen dürfen starten. Eine atomare Reservierung begrenzt Kostenmodelleinheiten und Parallelität. Der Linux-Adapter beendet vertrauenswürdige Prozessgruppen bei Fristüberschreitung; er ist keine OS-Sandbox. Ist Isolation erforderlich, wird die Ausführung verweigert. Übung: `python3 -m unittest discover -s tests_py -v`.

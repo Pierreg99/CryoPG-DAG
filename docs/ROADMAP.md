@@ -1,6 +1,6 @@
 # OMEGA — 100 prioritized phases
 
-20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 CI accepted (56 tests; run 49431228273), 8 phases accepted and 2 partial (033, 039). Wave 05 SQLite reference adapter source delivered; Rust scheduler integration and PostgreSQL remain open. Waves 06–10 remain planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
+20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 CI accepted (56 tests; run 49431228273), 8 phases accepted and 2 partial (033, 039). Wave 05 CI accepted 68 cumulative tests (run 49431452285), 8 phases accepted in SQLite scope; PostgreSQL and integrated persistence remain open. Wave 06 policy and trusted Linux process adapter source delivered, CI pending. Waves 07–10 planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
 
 ## Wave 01
 
@@ -56,15 +56,15 @@
 
 ## Wave 05
 
-- [ ] 041 — State schema
-- [ ] 042 — SQLite adapter
-- [ ] 043 — Transactional writes
-- [ ] 044 — Checkpoint format
-- [ ] 045 — Recovery replay
-- [ ] 046 — Idempotency
-- [ ] 047 — Crash tests
+- [x] 041 — State schema
+- [x] 042 — SQLite adapter
+- [x] 043 — Transactional writes
+- [x] 044 — Checkpoint format
+- [x] 045 — Recovery replay
+- [x] 046 — Idempotency
+- [x] 047 — Crash tests
 - [ ] 048 — PostgreSQL adapter
-- [ ] 049 — Migration tests
+- [x] 049 — Migration tests
 - [ ] 050 — Persistence acceptance
 
 ## Wave 06
