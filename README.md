@@ -9,7 +9,7 @@
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 03 engineering preview. Wave 01 and 02 passed 30 cumulative tests, release build and CLI checks in [CI run 49421726752](../../actions/runs/49421726752). Wave 03 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
+> Wave 04 engineering preview. Wave 03 passed 43 cumulative tests and release/CLI checks in [CI run 49430987192](../../actions/runs/49430987192). Hard interruption and isolated adapters remain open. Wave 04 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
 
 ## Quickstart
 
@@ -75,6 +75,19 @@ flowchart LR
   R --> C[Cancelled]
   R --> P
   P --> B[Blocked]
+```
+
+## Agent & Proof DAG
+
+[**Wave 04 contract**](docs/WAVE-04.md) · [**Agent source**](src/agent.rs) · [**Proof source**](src/proof.rs)
+
+Typed local capabilities, explicit approval dependencies and a finite symbolic verifier with provenance. No live agent providers or external symbolic engine integration claimed.
+
+```mermaid
+flowchart LR
+  A[Approval] --> B[Capability checked work]
+  C[Trusted axioms] --> D[Rule verification]
+  D --> E[Provenance]
 ```
 
 ## Status / Stand

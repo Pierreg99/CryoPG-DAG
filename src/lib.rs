@@ -146,3 +146,7 @@ pub mod ir;
 
 /// Bounded, deterministic task scheduling and trusted in-process adapters.
 pub mod scheduler;
+
+/// Typed agent contracts and local symbolic proofs.
+pub mod agent;
+pub mod proof;

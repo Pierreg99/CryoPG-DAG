@@ -20,3 +20,7 @@ Exercise: `cargo run --locked --offline -- critical < examples/diamond.dag`. Exp
 ## Lesson 03 — Scheduler
 
 A lease retains its slot until acknowledged completion. Priority is descending; ties use ascending IDs. Failures block descendants; retries are bounded. Timeouts and cancellation do not terminate arbitrary threads. The trusted callback adapter runs real threads and joins them. No OS sandbox. Exercise: `cargo test --locked --offline --test scheduler`. CI evidence pending.
+
+## Lesson 04 — Agent and proof graphs
+
+Every work task needs an allowed capability and a direct approval predecessor. Approval is checked again before the callback. Proofs use trusted axioms and explicit Horn rules; each derivation requires exactly its verified premises. Provenance stores the rule and parent nodes. No external agent or general theorem prover. Exercise: `cargo test --locked --offline --test agent_proof`.

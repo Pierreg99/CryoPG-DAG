@@ -1,6 +1,6 @@
 # OMEGA — 100 prioritized phases
 
-20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 scheduler source delivered for CI; full hard timeout/cancellation and process isolation remain open. Waves 04–10 remain planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
+20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 local agent/proof source delivered, CI pending. Waves 05–10 remain planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
 
 ## Wave 01
 
@@ -30,16 +30,16 @@
 
 ## Wave 03
 
-- [ ] 021 — Task state machine
-- [ ] 022 — Ready queue
-- [ ] 023 — Priority policy
-- [ ] 024 — Bounded concurrency
-- [ ] 025 — Cancellation
-- [ ] 026 — Timeout contract
-- [ ] 027 — Failure propagation
-- [ ] 028 — Retry policy
-- [ ] 029 — Execution adapters
-- [ ] 030 — Scheduler regression
+- [x] 021 — Task state machine
+- [x] 022 — Ready queue
+- [x] 023 — Priority policy
+- [x] 024 — Bounded concurrency
+- [ ] 025 — Cancellation (partial: trusted callbacks only)
+- [ ] 026 — Timeout contract (partial: trusted callbacks only)
+- [x] 027 — Failure propagation
+- [x] 028 — Retry policy
+- [ ] 029 — Execution adapters (partial: trusted callbacks only)
+- [x] 030 — Scheduler regression
 
 ## Wave 04
 
