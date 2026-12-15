@@ -9,7 +9,7 @@
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 02 engineering preview. Wave 01 passed 13 tests, release build and demo in [CI run 49420885806](../../actions/runs/49420885806). Wave 02 runtime acceptance is pending. No task execution, sandbox, external provider or production release is claimed.
+> Wave 04 engineering preview. Wave 03 passed 43 cumulative tests and release/CLI checks in [CI run 49430987192](../../actions/runs/49430987192). Hard interruption and isolated adapters remain open. Wave 04 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
 
 ## Quickstart
 
@@ -57,6 +57,37 @@ flowchart LR
   C --> D[Canonical export]
   C --> E[Critical path]
   B --> F[Diagnostic]
+```
+
+## Scheduler / Runtime
+
+<img src="assets/scheduler.svg" width="56" alt="Scheduler">
+
+[**Wave 03 contract / evidence**](docs/WAVE-03.md) · [**Runtime tests**](tests/scheduler.rs)
+
+Deterministic priority queue, bounded leases, dependency failure propagation, retry delays and trusted in-process parallel callbacks. Cancellation and deadlines are acknowledgement-based, not hard termination.
+
+```mermaid
+flowchart LR
+  P[Pending] --> R[Running]
+  R --> S[Succeeded]
+  R --> F[Failed]
+  R --> C[Cancelled]
+  R --> P
+  P --> B[Blocked]
+```
+
+## Agent & Proof DAG
+
+[**Wave 04 contract**](docs/WAVE-04.md) · [**Agent source**](src/agent.rs) · [**Proof source**](src/proof.rs)
+
+Typed local capabilities, explicit approval dependencies and a finite symbolic verifier with provenance. No live agent providers or external symbolic engine integration claimed.
+
+```mermaid
+flowchart LR
+  A[Approval] --> B[Capability checked work]
+  C[Trusted axioms] --> D[Rule verification]
+  D --> E[Provenance]
 ```
 
 ## Status / Stand

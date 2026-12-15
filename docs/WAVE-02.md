@@ -17,3 +17,6 @@ All phases below are source-delivered, not runtime-accepted. New CI must verify 
 | 020 | 17 new IR tests plus existing regression |
 
 No external dependencies, model calls, task execution or merge. Next gate: green regression, release and CLI smoke tests.
+
+## CI acceptance
+Run [49421726752](../../actions/runs/49421726752), head 946429a88838805066a992cbbb5d0397098b8d08, job 152123604658: 30 tests passed, zero failed, release build, demo, canonical and critical CLI comparisons passed. Main merge db7c4fcd53eaee8590dc0abd919d421e813f1155 contains the tested tree. Linux Rust 1.100.1 only. Phases 011–020 accepted for their scope.
