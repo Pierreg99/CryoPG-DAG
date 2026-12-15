@@ -9,7 +9,7 @@
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 10 engineering preview. Wave 09 passed 102 Linux tests, browser E2E, 59 native Windows Rust tests, WASM runtime and Android cross-build in [CI run 49433110570](../../actions/runs/49433110570). Wave 10 passed [CI run 49433457466](../../actions/runs/49433457466): 106 Linux tests plus browser, 63 Windows Rust tests, WASM runtime, Android cross-build and offline release checks. 78/100 scoped phases accepted; 22 remain open or partial. Trusted in-process callbacks and bounded trusted Linux process control only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
+> Wave 10 engineering preview. Wave 09 passed 102 Linux tests, browser E2E, 59 native Windows Rust tests, WASM runtime and Android cross-build in [CI run 49433110570](../../actions/runs/49433110570). Wave 10 passed [CI run 49433457466](../../actions/runs/49433457466): 106 Linux tests plus browser, 63 Windows Rust tests, WASM runtime, Android cross-build and offline release checks. 80/100 scoped phases accepted; 20 remain open or partial. Native isolation fixture passed in [run 49436006789](../../actions/runs/49436006789). Trusted in-process callbacks and bounded trusted Linux process control only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
 
 ## Quickstart
 
@@ -104,7 +104,7 @@ Local transactional event journal, deterministic checkpoint, recovery replay and
 
 [**Threat model**](docs/WAVE-06.md) · [**Policy and process adapter**](security/runtime.py)
 
-Explicit capability and approval checks, atomic budget reservations, bounded audit and trusted Linux process cancellation. Native isolation is denied when required and unavailable. An opt-in [namespace candidate](docs/NATIVE-ISOLATION.md) requires actual host evidence; no untrusted-code sandbox certification.
+Explicit capability and approval checks, atomic budget reservations, bounded audit and trusted Linux process cancellation. Native isolation is denied when required and unavailable. The opt-in [namespace adapter](docs/NATIVE-ISOLATION.md) passed its dedicated root/network fixture; no untrusted-code sandbox certification. [Rust process runtime](docs/PROCESS-RUNTIME.md) adds a separate trusted leaf candidate, CI pending.
 
 ## DAG Studio
 

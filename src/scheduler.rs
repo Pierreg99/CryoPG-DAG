@@ -79,6 +79,12 @@ impl Scheduler {
         Ok(Self { tasks, order, capacity, now: 0 })
     }
 
+    #[cfg(target_os = "linux")]
+    pub(crate) fn process_limits_ok(&self) -> bool {
+        self.capacity <= 16 && self.tasks.len() <= 10_000
+            && self.tasks.values().all(|t| t.spec.timeout_ms <= 30_000)
+    }
+
     pub fn state(&self, id: &str) -> Option<State> { self.tasks.get(id).map(|t| t.state) }
     pub fn running(&self) -> usize {
         self.tasks.values().filter(|t| matches!(t.state, State::Running { .. })).count()
