@@ -1,0 +1,103 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CryoPG DAG local analysis",
+    "version": "1"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8001"
+    }
+  ],
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Local adapter status"
+          }
+        }
+      }
+    },
+    "/v1/analyze": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ir": {
+                    "type": "string",
+                    "maxLength": 1048576
+                  }
+                },
+                "required": [
+                  "ir"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Canonical graph, plan and critical path",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "canonical",
+                    "order",
+                    "critical"
+                  ],
+                  "properties": {
+                    "canonical": {
+                      "type": "string"
+                    },
+                    "order": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "critical": {
+                      "type": "object",
+                      "required": [
+                        "duration",
+                        "nodes"
+                      ],
+                      "properties": {
+                        "duration": {
+                          "type": "string",
+                          "pattern": "^[0-9]+$"
+                        },
+                        "nodes": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or graph"
+          },
+          "403": {
+            "description": "Non-local or browser-origin request denied"
+          },
+          "413": {
+            "description": "Message too large"
+          }
+        }
+      }
+    }
+  }
+}

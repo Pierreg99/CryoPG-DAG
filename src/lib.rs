@@ -150,3 +150,6 @@ pub mod scheduler;
 /// Typed agent contracts and local symbolic proofs.
 pub mod agent;
 pub mod proof;
+
+/// Stable v1 analysis facade for local SDKs.
+pub mod api;

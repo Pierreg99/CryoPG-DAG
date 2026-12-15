@@ -29,3 +29,16 @@ jobs:
 
       - run: node --test studio/model.test.cjs
       - run: python3 scripts/browser_smoke.py
+
+      - name: Python SDK and wire regression
+        env:
+          DAG_BINARY: ${{ github.workspace }}/target/release/cryopg-dag
+          PYTHONPATH: ${{ github.workspace }}/sdk/python
+        run: python3 -m unittest discover -s tests_sdk -v
+      - name: Node SDK integration
+        env:
+          DAG_BINARY: ${{ github.workspace }}/target/release/cryopg-dag
+          PYTHONPATH: ${{ github.workspace }}/sdk/python
+        run: node --test sdk/typescript/integration.test.mjs
+      - name: Offline SDK package dry run
+        run: npm pack --dry-run --offline --ignore-scripts ./sdk/typescript

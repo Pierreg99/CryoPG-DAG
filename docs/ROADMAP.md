@@ -1,6 +1,6 @@
 # OMEGA — 100 prioritized phases
 
-20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 CI accepted (56 tests; run 49431228273), 8 phases accepted and 2 partial (033, 039). Wave 05 CI accepted 68 cumulative tests (run 49431452285), 8 phases accepted in SQLite scope; PostgreSQL and integrated persistence remain open. Wave 06 CI accepted 80 cumulative tests (run 49431738816); 7 phases accepted, 056 partial, 057/058 open. Wave 07 Studio source delivered; browser CI pending. Waves 08–10 planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
+20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 CI accepted (56 tests; run 49431228273), 8 phases accepted and 2 partial (033, 039). Wave 05 CI accepted 68 cumulative tests (run 49431452285), 8 phases accepted in SQLite scope; PostgreSQL and integrated persistence remain open. Wave 06 CI accepted 80 cumulative tests (run 49431738816); 7 phases accepted, 056 partial, 057/058 open. Wave 07 accepted 88 tests + browser E2E (run 49432062766), 9 phases accepted, 070 partial. Wave 08 local SDK/REST/MCP source delivered; CI pending. Waves 09–10 planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
 
 ## Wave 01
 
@@ -82,16 +82,16 @@
 
 ## Wave 07
 
-- [ ] 061 — Studio graph model
-- [ ] 062 — Interactive graph canvas
-- [ ] 063 — Node editor
-- [ ] 064 — Edge editing
-- [ ] 065 — Validation overlays
-- [ ] 066 — Timeline
-- [ ] 067 — Critical path view
-- [ ] 068 — Import/export UI
-- [ ] 069 — Browser E2E
-- [ ] 070 — Accessibility
+- [x] 061 — Studio graph model
+- [x] 062 — Interactive graph canvas
+- [x] 063 — Node editor
+- [x] 064 — Edge editing
+- [x] 065 — Validation overlays
+- [x] 066 — Timeline
+- [x] 067 — Critical path view
+- [x] 068 — Import/export UI
+- [x] 069 — Browser E2E
+- [ ] 070 — Accessibility (partial: labels/timeline, independent audit open)
 
 ## Wave 08
 

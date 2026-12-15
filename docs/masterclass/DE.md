@@ -36,3 +36,7 @@ Nur fest konfigurierte und genehmigte Aktionen dürfen starten. Eine atomare Res
 ## Lektion 07 — DAG Studio
 
 Starte lokal `python3 -m http.server 8000 --bind 127.0.0.1 --directory studio`. Bearbeite Knoten und Kanten, prüfe die Zeittabelle und exportiere CRYODAG 1. Der Editor begrenzt die Graphgröße und führt keine Aufgaben aus. Ein Zyklus oder ungültiger Import wird abgewiesen. Browserprüfung: `python3 scripts/browser_smoke.py`.
+
+## Lektion 08 — SDK und Schnittstellen
+
+Die SDKs verwenden den echten kompilierten Rust-Kern. REST ist auf Loopback und reine Analyse begrenzt. MCP verwendet pro Anfrage versionierte Metadaten und bietet ausschließlich dag_analyze. Kein externer Dienst und keine vollständige Protokollzertifizierung. Die Reproduktionsbefehle stehen in `docs/WAVE-08.md`.

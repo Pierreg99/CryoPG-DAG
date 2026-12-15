@@ -8,3 +8,6 @@ Run:
 - python3 -m http.server 8000 --bind 127.0.0.1 --directory studio
 
 Open http://127.0.0.1:8000. Browser harness checks actual DOM, SVG, cycle rejection, edit, import/export and path calculations. Accessibility independent review remains open.
+
+## CI acceptance
+Run [49432062766](../../actions/runs/49432062766), head 68b08ad9134456d594bfe7db30b64b0e590732f2, job 152159443267: 56 Rust + 24 Python + 8 Node tests, zero failures, actual browser harness STUDIO_BROWSER_PASS, release/CLI checks succeeded. 061–069 accepted in local Studio scope. 070 partial: accessible controls and timeline present, independent accessibility audit not run.

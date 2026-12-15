@@ -1,0 +1,19 @@
+{
+  "name": "@cryopg/dag-sdk",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

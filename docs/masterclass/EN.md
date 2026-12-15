@@ -36,3 +36,7 @@ Only fixed approved actions may start. Atomic reservations bound modeled cost an
 ## Lesson 07 — DAG Studio
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory studio`. Edit nodes and edges, inspect the timeline and export CRYODAG 1. The editor bounds graph size and executes no tasks. Cycles or invalid imports are rejected. Browser check: `python3 scripts/browser_smoke.py`.
+
+## Lesson 08 — SDK and interfaces
+
+The SDKs use the actual compiled Rust core. REST is loopback-only and read-only. MCP uses per-request versioned metadata and exposes only dag_analyze. No external service or complete protocol certification. Reproduction commands are in `docs/WAVE-08.md`.
