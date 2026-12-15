@@ -15,11 +15,11 @@ Der Graph kann vor compile() längere Zyklen enthalten. Bei einem Zyklus wird ke
 
 CRYODAG 1 ist ein versioniertes UTF-8-Zeilenformat. Knoten erhalten positive ganzzahlige Dauern. Kanten folgen auf Knoten. Der Export sortiert IDs und Kanten deterministisch. Fehler liefern Zeilennummern oder einen geschlossenen Zykluspfad. Die Importgröße ist auf 16 MiB begrenzt.
 
-Übung: `cargo run --locked --offline -- critical < examples/diamond.dag`. Erwartung: Dauer 8, Pfad a → b → d. Das ist ein Abhängigkeitsmodell ohne Ressourcenbeschränkung, keine gemessene Laufzeit. Testnachweis für Lektion 02 steht noch aus. [Spezifikation](../IR-V1.md).
+Übung: `cargo run --locked --offline -- critical < examples/diamond.dag`. Erwartung: Dauer 8, Pfad a → b → d. Das ist ein Abhängigkeitsmodell ohne Ressourcenbeschränkung, keine gemessene Laufzeit. CI-Nachweis: Run 49421726752, 30 Tests bestanden. [Spezifikation](../IR-V1.md).
 
 ## Lektion 03 — Scheduler
 
-Eine Lease reserviert einen Slot bis zur bestätigten Beendigung. Prioritäten werden absteigend, IDs bei Gleichstand aufsteigend sortiert. Fehler blockieren Nachfolger; Wiederholungen sind begrenzt. Zeitüberschreitung und Abbruch beenden keine fremden Threads. Der vertrauenswürdige Callback-Adapter führt echte Threads aus und wartet auf deren Abschluss. Keine OS-Sandbox. Übung: `cargo test --locked --offline --test scheduler`. CI-Nachweis steht aus.
+Eine Lease reserviert einen Slot bis zur bestätigten Beendigung. Prioritäten werden absteigend, IDs bei Gleichstand aufsteigend sortiert. Fehler blockieren Nachfolger; Wiederholungen sind begrenzt. Zeitüberschreitung und Abbruch beenden keine fremden Threads. Der vertrauenswürdige Callback-Adapter führt echte Threads aus und wartet auf deren Abschluss. Keine OS-Sandbox. Übung: `cargo test --locked --offline --test scheduler`. CI-Nachweis: Run 49430987192, 43 Tests bestanden; harte Unterbrechung und OS-Isolation bleiben offen.
 
 ## Lektion 04 — Agenten- und Beweisgraphen
 
@@ -48,3 +48,7 @@ Die Plattformprüfung arbeitet sequenziell. Ein kleiner WASM-ABI ruft den Rust-K
 ## Lektion 10 — Benchmark und Release-Abnahme
 
 Miss fünf Proben je Graphgröße mit `cargo run --locked --offline --release --example benchmark`. Prüfe Stress- und Mutationstests. Erzeuge zwei identische Quellarchive; die SBOM erfasst nur versionierte Quellen. Ein grüner Testlauf ersetzt keine Rechteprüfung, OS-Isolation oder Produktionsfreigabe. Die offenen Prüfpunkte stehen in `docs/RELEASE-GATE.md`.
+
+## Verifizierter Stand
+
+Run 49433457466: 106 Linux-Tests, 63 Windows-Rust-Tests, Browser, WASM, Android-Cross-Build und Offline-Paketierung erfolgreich. 78 Phasen im dokumentierten Umfang abgenommen. Keine Produktionsfreigabe. [Nachweise](../WAVE-10.md).

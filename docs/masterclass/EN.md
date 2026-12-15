@@ -15,11 +15,11 @@ The graph builder may contain longer cycles before compile(). A cycle never retu
 
 CRYODAG 1 is a versioned UTF-8 line format. Nodes have positive integer durations and precede edges. Canonical export sorts IDs and edges. Errors identify lines or return a closed cycle witness. Import is capped at 16 MiB.
 
-Exercise: `cargo run --locked --offline -- critical < examples/diamond.dag`. Expected duration 8, path a → b → d. This is a dependency-only model with unlimited resources, not measured execution time. Lesson 02 runtime acceptance is pending. [Specification](../IR-V1.md).
+Exercise: `cargo run --locked --offline -- critical < examples/diamond.dag`. Expected duration 8, path a → b → d. This is a dependency-only model with unlimited resources, not measured execution time. CI evidence: run 49421726752, 30 tests passed. [Specification](../IR-V1.md).
 
 ## Lesson 03 — Scheduler
 
-A lease retains its slot until acknowledged completion. Priority is descending; ties use ascending IDs. Failures block descendants; retries are bounded. Timeouts and cancellation do not terminate arbitrary threads. The trusted callback adapter runs real threads and joins them. No OS sandbox. Exercise: `cargo test --locked --offline --test scheduler`. CI evidence pending.
+A lease retains its slot until acknowledged completion. Priority is descending; ties use ascending IDs. Failures block descendants; retries are bounded. Timeouts and cancellation do not terminate arbitrary threads. The trusted callback adapter runs real threads and joins them. No OS sandbox. Exercise: `cargo test --locked --offline --test scheduler`. CI evidence: run 49430987192, 43 tests passed; hard termination and OS isolation remain open.
 
 ## Lesson 04 — Agent and proof graphs
 
@@ -48,3 +48,7 @@ Platform checks run sequentially. A small WASM ABI calls the Rust core; an Andro
 ## Lesson 10 — Benchmark and release acceptance
 
 Measure five samples per graph size with `cargo run --locked --offline --release --example benchmark`. Run stress and mutation tests. Generate two identical source archives; the SBOM covers tracked sources only. A green test run does not replace rights review, OS isolation or production acceptance. Open gates are in `docs/RELEASE-GATE.md`.
+
+## Verified checkpoint
+
+Run 49433457466: 106 Linux tests, 63 Windows Rust tests, browser, WASM, Android cross-build and offline packaging passed. 78 phases accepted within documented scope. No production release approval. [Evidence](../WAVE-10.md).

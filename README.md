@@ -9,7 +9,7 @@
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 10 engineering preview. Wave 09 passed 102 Linux tests, browser E2E, 59 native Windows Rust tests, WASM runtime and Android cross-build in [CI run 49433110570](../../actions/runs/49433110570). Wave 10 CI pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
+> Wave 10 engineering preview. Wave 09 passed 102 Linux tests, browser E2E, 59 native Windows Rust tests, WASM runtime and Android cross-build in [CI run 49433110570](../../actions/runs/49433110570). Wave 10 passed [CI run 49433457466](../../actions/runs/49433457466): 106 Linux tests plus browser, 63 Windows Rust tests, WASM runtime, Android cross-build and offline release checks. 78/100 scoped phases accepted; 22 remain open or partial. Trusted in-process callbacks and bounded trusted Linux process control only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
 
 ## Quickstart
 
@@ -136,4 +136,4 @@ Bounded benchmark, stress/mutation tests, deterministic source archive and sourc
 
 ## Status / Stand
 
-See [architecture decision](docs/ADR-001.md), [100-phase roadmap](docs/ROADMAP.md) and [Wave 01 evidence](docs/WAVE-01.md). Future integrations use versioned contracts; none are currently active.
+See [architecture decision](docs/ADR-001.md), [100-phase roadmap](docs/ROADMAP.md) and [Wave 01 evidence](docs/WAVE-01.md). See [release gate](docs/RELEASE-GATE.md) for limitations; external integrations remain unverified.
