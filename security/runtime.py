@@ -50,11 +50,15 @@ class Policy:
                     or type(action.isolation_required) is not bool):
                 raise SecurityError("invalid action specification")
 
-    def authorize(self, action_id, capabilities, approvals):
+    def _approved_action(self, action_id, capabilities, approvals):
         identifier(action_id)
         action = self._actions.get(action_id)
         if action is None or action.capability not in capabilities or action_id not in approvals:
             raise SecurityError("action denied")
+        return action
+
+    def authorize(self, action_id, capabilities, approvals):
+        action = self._approved_action(action_id, capabilities, approvals)
         if action.isolation_required:
             raise SecurityError("required OS sandbox unavailable")
         return action
@@ -153,6 +157,10 @@ class Executor:
                 pass
         proc.wait(timeout=5)
 
+    def _prepare(self, action_id, capabilities, approvals):
+        action = self.policy.authorize(action_id, capabilities, approvals)
+        return action, action.argv
+
     def run(self, request_id, action_id, capabilities, approvals, cancel=None):
         self.audit.begin(request_id, action_id)
         reserved = False
@@ -161,7 +169,7 @@ class Executor:
         try:
             if sys.platform != "linux":
                 raise SecurityError("Linux adapter unavailable")
-            action = self.policy.authorize(action_id, capabilities, approvals)
+            action, argv = self._prepare(action_id, capabilities, approvals)
             self.budget.reserve(request_id, action.cost_units)
             reserved = True
             status = "error"
@@ -170,7 +178,7 @@ class Executor:
                 return Result(status, None)
             with tempfile.TemporaryDirectory(prefix="cryodag-") as cwd:
                 proc = subprocess.Popen(
-                    action.argv, shell=False, stdin=subprocess.DEVNULL,
+                    argv, shell=False, stdin=subprocess.DEVNULL,
                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                     cwd=cwd, env={"PATH": "/usr/bin:/bin", "LANG": "C", "HOME": cwd},
                     start_new_session=True, close_fds=True,

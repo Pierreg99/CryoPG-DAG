@@ -17,3 +17,6 @@ Scope: 051 threat model, 052 policy, 053 capability checks, 054 reservations, 05
 
 ## CI acceptance
 Run [49431738816](../../actions/runs/49431738816), head 8a118033867877818e0ae45818090891e024718c, job 152158348076: 56 Rust + 24 Python tests, zero failures, release and CLI checks passed. 051–055, 059–060 accepted within local reference scope; 056 partial (trusted Linux process group only); 057–058 open. No isolation bypass or production sandbox claim.
+
+## Native follow-up
+See [native isolation candidate](NATIVE-ISOLATION.md) for scope and evidence gates. Default deny remains in effect; native phases are not accepted without actual execution.

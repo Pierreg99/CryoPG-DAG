@@ -104,7 +104,7 @@ Local transactional event journal, deterministic checkpoint, recovery replay and
 
 [**Threat model**](docs/WAVE-06.md) · [**Policy and process adapter**](security/runtime.py)
 
-Explicit capability and approval checks, atomic budget reservations, bounded audit and trusted Linux process cancellation. Native isolation is denied when required and unavailable. No untrusted code sandbox.
+Explicit capability and approval checks, atomic budget reservations, bounded audit and trusted Linux process cancellation. Native isolation is denied when required and unavailable. An opt-in [namespace candidate](docs/NATIVE-ISOLATION.md) requires actual host evidence; no untrusted-code sandbox certification.
 
 ## DAG Studio
 
