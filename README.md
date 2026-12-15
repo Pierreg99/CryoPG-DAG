@@ -9,7 +9,7 @@
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 08 engineering preview. Wave 07 passed 88 cumulative tests, actual browser E2E and release/CLI checks in [CI run 49432062766](../../actions/runs/49432062766). Wave 08 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
+> Wave 09 engineering preview. Wave 08 passed 97 cumulative tests, browser E2E, release/CLI checks and npm dry run in [CI run 49432460891](../../actions/runs/49432460891). Wave 09 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
 
 ## Quickstart
 
@@ -121,6 +121,12 @@ Local graph workspace: add/edit/remove nodes and edges, view SVG and accessible 
 [**Local interface guide**](docs/WAVE-08.md) · [**OpenAPI v1**](docs/openapi-v1.json) · [**Python SDK**](sdk/python) · [**TypeScript SDK**](sdk/typescript)
 
 Read-only interfaces use the compiled Rust core. Local REST is loopback-only. MCP implements a bounded stateless 2026-07-28 stdio subset, not a certified general server.
+
+## Native targets & Federation
+
+[**Platform guide**](docs/WAVE-09.md) · [**Neutral federation manifest**](federation/manifest.json) · [**WASM ABI**](platforms/wasm)
+
+Sequential Linux, Windows and cross-target checks. Local contract adapter only; native device and remote consumer acceptance remain separate gates.
 
 ## Status / Stand
 

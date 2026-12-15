@@ -1,0 +1,13 @@
+{
+  "contractVersion": 1,
+  "irVersion": 1,
+  "apiVersion": 1,
+  "capabilities": [
+    "graph.analyze"
+  ],
+  "transport": "local-binary",
+  "permissions": {
+    "execute": false,
+    "network": false
+  }
+}

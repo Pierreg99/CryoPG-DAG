@@ -40,3 +40,7 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory studio`. Edit node
 ## Lesson 08 — SDK and interfaces
 
 The SDKs use the actual compiled Rust core. REST is loopback-only and read-only. MCP uses per-request versioned metadata and exposes only dag_analyze. No external service or complete protocol certification. Reproduction commands are in `docs/WAVE-08.md`.
+
+## Lesson 09 — Platforms and federation
+
+Platform checks run sequentially. A small WASM ABI calls the Rust core; an Android cross-build does not replace device execution. The neutral federation manifest validates versions and permits only graph analysis. Commands: `docs/WAVE-09.md`.

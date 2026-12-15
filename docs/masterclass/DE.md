@@ -40,3 +40,7 @@ Starte lokal `python3 -m http.server 8000 --bind 127.0.0.1 --directory studio`. 
 ## Lektion 08 — SDK und Schnittstellen
 
 Die SDKs verwenden den echten kompilierten Rust-Kern. REST ist auf Loopback und reine Analyse begrenzt. MCP verwendet pro Anfrage versionierte Metadaten und bietet ausschließlich dag_analyze. Kein externer Dienst und keine vollständige Protokollzertifizierung. Die Reproduktionsbefehle stehen in `docs/WAVE-08.md`.
+
+## Lektion 09 — Plattformen und Federation
+
+Die Plattformprüfung arbeitet sequenziell. Ein kleiner WASM-ABI ruft den Rust-Kern auf; Android-Cross-Builds ersetzen keinen Gerätetest. Das neutrale Federation-Manifest prüft Versionen und erlaubt ausschließlich Graphanalyse. Befehle: `docs/WAVE-09.md`.

@@ -42,3 +42,32 @@ jobs:
         run: node --test sdk/typescript/integration.test.mjs
       - name: Offline SDK package dry run
         run: npm pack --dry-run --offline --ignore-scripts ./sdk/typescript
+
+  windows:
+    needs: regression
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustc --version
+      - run: cargo test --locked --offline --all-targets
+      - run: cargo build --locked --offline --release
+      - shell: pwsh
+        run: |
+          $actual = & ./target/release/cryopg-dag.exe demo
+          if ($LASTEXITCODE -ne 0 -or ($actual -join ',') -ne 'analyze,build,test,review') { exit 1 }
+          Write-Output WINDOWS_NATIVE_PASS
+  cross_targets:
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo build --manifest-path platforms/wasm/Cargo.toml --locked --offline --release --target wasm32-unknown-unknown
+      - run: node scripts/wasm_smoke.mjs platforms/wasm/target/wasm32-unknown-unknown/release/cryopg_dag_wasm.wasm
+      - run: bash scripts/android_build.sh

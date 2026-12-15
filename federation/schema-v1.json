@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "irVersion",
+    "apiVersion",
+    "capabilities",
+    "transport",
+    "permissions"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": 1
+    },
+    "irVersion": {
+      "const": 1
+    },
+    "apiVersion": {
+      "const": 1
+    },
+    "capabilities": {
+      "const": [
+        "graph.analyze"
+      ]
+    },
+    "transport": {
+      "const": "local-binary"
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execute",
+        "network"
+      ],
+      "properties": {
+        "execute": {
+          "const": false
+        },
+        "network": {
+          "const": false
+        }
+      }
+    }
+  }
+}

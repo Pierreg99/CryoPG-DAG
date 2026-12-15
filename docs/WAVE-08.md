@@ -17,3 +17,6 @@ python3 -m cryopg_dag_sdk.mcp --binary "$DAG_BINARY"
 ```
 
 Source distributions are private/local only; no registry upload. Independent protocol conformance and SDK packaging acceptance remain separate gates.
+
+## CI acceptance
+Run [49432460891](../../actions/runs/49432460891), head 525e3a9736b7586dc6bed422e8cffa46e98fd0bd, job 152160806589: 59 Rust + 28 Python + 10 Node = 97 tests passed, zero failures, actual browser E2E, release and CLI checks, npm package dry run passed. 071–077 and 080 accepted for local scope. 078 partial (MCP stdio subset verified, no external SDK conformance); 079 partial (npm dry run only, Python wheel open).

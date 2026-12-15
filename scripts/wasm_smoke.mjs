@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const {instance}=await WebAssembly.instantiate(await readFile(process.argv[2]),{});
+const {omega_diamond_duration:diamond,omega_chain_duration:chain}=instance.exports;
+assert.equal(diamond(2,5,3,1),8n);
+assert.equal(diamond(2,5,12,1),15n);
+assert.equal(diamond(0,5,3,1),0n);
+assert.equal(chain(200,7),1400n);
+assert.equal(chain(201,7),0n);
+assert.equal(chain(1,4294967295),4294967295n);
+console.log("WASM_RUNTIME_PASS");
