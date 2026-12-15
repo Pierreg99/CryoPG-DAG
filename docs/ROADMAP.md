@@ -74,9 +74,9 @@
 - [x] 053 — Capability checks
 - [x] 054 — Budget reservations
 - [x] 055 — Quota enforcement
-- [ ] 056 — OS process isolation (partial: trusted process-group control verified)
-- [ ] 057 — Filesystem isolation
-- [ ] 058 — Network deny policy
+- [ ] 056 — OS process isolation (partial: trusted process-group control verified; opt-in namespace candidate pending)
+- [ ] 057 — Filesystem isolation (candidate; actual native gate pending)
+- [ ] 058 — Network deny policy (candidate; actual native gate pending)
 - [x] 059 — Audit events
 - [x] 060 — Security adversarial tests
 
