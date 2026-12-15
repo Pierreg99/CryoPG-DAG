@@ -1,6 +1,6 @@
 # OMEGA — 100 prioritized phases
 
-20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 CI accepted (56 tests; run 49431228273), 8 phases accepted and 2 partial (033, 039). Wave 05 CI accepted 68 cumulative tests (run 49431452285), 8 phases accepted in SQLite scope; PostgreSQL and integrated persistence remain open. Wave 06 CI accepted 80 cumulative tests (run 49431738816); 7 phases accepted, 056 partial, 057/058 open. Wave 07 accepted 88 tests + browser E2E (run 49432062766), 9 phases accepted, 070 partial. Wave 08 accepted 97 tests + browser E2E (run 49432460891), 8 phases accepted, 078/079 partial. Wave 09 platform CI passed after CRLF fix (run 49433110570); 6 phases accepted, 3 partial, remote consumer integration open. Wave 10 CI passed (run 49433457466): 106 Linux test executions + browser, 63 Windows Rust tests, WASM runtime, Android cross-build and offline release checks. 5 Wave 10 phases accepted; 4 partial and final review open. Native isolation follow-up: run 49436006789 passed all seven tests including real namespace fixture; 057/058 accepted in that scope. Overall 80/100 phases accepted; 20 not fully accepted. New Rust trusted leaf process adapter CI pending. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
+20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 CI accepted (56 tests; run 49431228273), 8 phases accepted and 2 partial (033, 039). Wave 05 CI accepted 68 cumulative tests (run 49431452285), 8 phases accepted in SQLite scope; PostgreSQL and integrated persistence remain open. Wave 06 CI accepted 80 cumulative tests (run 49431738816); 7 phases accepted, 056 partial, 057/058 open. Wave 07 accepted 88 tests + browser E2E (run 49432062766), 9 phases accepted, 070 partial. Wave 08 accepted 97 tests + browser E2E (run 49432460891), 8 phases accepted, 078/079 partial. Wave 09 platform CI passed after CRLF fix (run 49433110570); 6 phases accepted, 3 partial, remote consumer integration open. Wave 10 CI passed (run 49433457466): 106 Linux test executions + browser, 63 Windows Rust tests, WASM runtime, Android cross-build and offline release checks. 5 Wave 10 phases accepted; 4 partial and final review open. Native isolation follow-up: run 49436006789 passed all seven tests including real namespace fixture; 057/058 accepted in that scope. Overall 80/100 phases accepted; 20 not fully accepted. Rust trusted leaf process adapter passed 8 tests (run 49437302689, 121 Linux tests); direct Rust namespace adapter and process-tree fixture candidate pending. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
 
 ## Wave 01
 
@@ -34,11 +34,11 @@
 - [x] 022 — Ready queue
 - [x] 023 — Priority policy
 - [x] 024 — Bounded concurrency
-- [ ] 025 — Cancellation (partial: trusted callbacks verified; leaf-process integration candidate pending)
-- [ ] 026 — Timeout contract (partial: trusted callbacks verified; leaf-process integration candidate pending)
+- [ ] 025 — Cancellation (partial: trusted leaf-process integration verified; namespace integration candidate pending)
+- [ ] 026 — Timeout contract (partial: trusted leaf-process integration verified; namespace integration candidate pending)
 - [x] 027 — Failure propagation
 - [x] 028 — Retry policy
-- [ ] 029 — Execution adapters (partial: trusted callbacks verified; leaf-process integration candidate pending)
+- [ ] 029 — Execution adapters (partial: trusted leaf-process integration verified; namespace integration candidate pending)
 - [x] 030 — Scheduler regression
 
 ## Wave 04

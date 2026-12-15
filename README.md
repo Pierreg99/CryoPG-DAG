@@ -104,7 +104,7 @@ Local transactional event journal, deterministic checkpoint, recovery replay and
 
 [**Threat model**](docs/WAVE-06.md) · [**Policy and process adapter**](security/runtime.py)
 
-Explicit capability and approval checks, atomic budget reservations, bounded audit and trusted Linux process cancellation. Native isolation is denied when required and unavailable. The opt-in [namespace adapter](docs/NATIVE-ISOLATION.md) passed its dedicated root/network fixture; no untrusted-code sandbox certification. [Rust process runtime](docs/PROCESS-RUNTIME.md) adds a separate trusted leaf candidate, CI pending.
+Explicit capability and approval checks, atomic budget reservations, bounded audit and trusted Linux process cancellation. Native isolation is denied when required and unavailable. The opt-in [namespace adapter](docs/NATIVE-ISOLATION.md) passed its dedicated root/network fixture; no untrusted-code sandbox certification. [Rust process runtime](docs/PROCESS-RUNTIME.md) passed eight direct-child tests in [run 49437302689](../../actions/runs/49437302689); direct Rust namespace adapter candidate pending.
 
 ## DAG Studio
 

@@ -1,9 +1,9 @@
-//! Linux-only scheduler integration for explicitly approved, trusted leaf
-//! processes. Not an OS sandbox; no arbitrary graph-supplied commands.
+//! Linux-only scheduler integration for host-approved leaf or namespace actions.
+//! No arbitrary graph-supplied commands or unsandboxed fallback.
 use crate::scheduler::{Lease, Outcome, Scheduler, SchedulerError, State};
 use std::collections::BTreeMap;
 use std::io;
-use std::path::PathBuf;
+use std::path::{Component, Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
@@ -26,7 +26,11 @@ pub struct ProcessAction {
     program: PathBuf,
     args: Vec<String>,
     cwd: PathBuf,
+    native: Option<NativeRoot>,
 }
+
+#[derive(Debug)]
+struct NativeRoot { launcher: PathBuf, root: PathBuf }
 impl ProcessAction {
     pub fn new(program: PathBuf, args: Vec<String>, cwd: PathBuf,
                isolation_required: bool) -> Result<Self, ProcessError> {
@@ -36,12 +40,57 @@ impl ProcessAction {
             || args.iter().any(|a| a.len() > 4096 || a.contains('\0')) {
             return Err(ProcessError::InvalidConfiguration);
         }
-        Ok(Self { program, args, cwd })
+        Ok(Self { program, args, cwd, native: None })
+    }
+
+    /// Explicit host-approved native action. The launcher and immutable minimal
+    /// root must be provisioned and trusted by the host; no fallback is allowed.
+    pub fn isolated(launcher: PathBuf, root: PathBuf, program: PathBuf,
+                    args: Vec<String>) -> Result<Self, ProcessError> {
+        let invalid = || ProcessError::InvalidConfiguration;
+        if !launcher.is_absolute() || !root.is_absolute() || !program.is_absolute()
+            || args.len() > 31 || args.iter().any(|a| a.len() > 4096 || a.contains('\0')) {
+            return Err(invalid());
+        }
+        let launcher = launcher.canonicalize().map_err(|_| invalid())?;
+        let root = root.canonicalize().map_err(|_| invalid())?;
+        if !launcher.is_file() || !root.is_dir() || root == Path::new("/") {
+            return Err(invalid());
+        }
+        let relative = program.strip_prefix("/").map_err(|_| invalid())?;
+        let mut parts = relative.components();
+        let Some(Component::Normal(first)) = parts.next() else { return Err(invalid()); };
+        if ["proc", "dev", "tmp", "work"].iter().any(|x| first == std::ffi::OsStr::new(x))
+            || parts.any(|p| !matches!(p, Component::Normal(_))) {
+            return Err(invalid());
+        }
+        let target = root.join(relative).canonicalize().map_err(|_| invalid())?;
+        if !target.starts_with(&root) || !target.is_file() { return Err(invalid()); }
+        for name in ["proc", "dev", "tmp", "work"] {
+            let mount = root.join(name);
+            let meta = std::fs::symlink_metadata(&mount).map_err(|_| invalid())?;
+            if !meta.file_type().is_dir() { return Err(invalid()); }
+        }
+        Ok(Self { program, args, cwd: root.clone(), native: Some(NativeRoot { launcher, root }) })
     }
 
     fn spawn(&self) -> io::Result<Child> {
-        Command::new(&self.program).args(&self.args).current_dir(&self.cwd)
-            .env_clear().env("LANG", "C")
+        let mut command = if let Some(native) = &self.native {
+            let mut c = Command::new(&native.launcher);
+            c.args(["--unshare-user", "--unshare-pid", "--unshare-net", "--unshare-ipc",
+                    "--unshare-uts", "--disable-userns", "--die-with-parent", "--new-session",
+                    "--cap-drop", "ALL", "--clearenv", "--setenv", "PATH", "/bin:/usr/bin",
+                    "--setenv", "HOME", "/work", "--setenv", "LANG", "C", "--ro-bind"])
+                .arg(&native.root).args(["/", "--proc", "/proc", "--dev", "/dev",
+                    "--tmpfs", "/tmp", "--tmpfs", "/work", "--chdir", "/work", "--"])
+                .arg(&self.program).args(&self.args);
+            c
+        } else {
+            let mut c = Command::new(&self.program);
+            c.args(&self.args);
+            c
+        };
+        command.current_dir(&self.cwd).env_clear().env("LANG", "C")
             .stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null())
             .spawn()
     }
