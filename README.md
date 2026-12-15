@@ -9,7 +9,7 @@
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 04 engineering preview. Wave 03 passed 43 cumulative tests and release/CLI checks in [CI run 49430987192](../../actions/runs/49430987192). Hard interruption and isolated adapters remain open. Wave 04 CI acceptance pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
+> Wave 10 engineering preview. Wave 09 passed 102 Linux tests, browser E2E, 59 native Windows Rust tests, WASM runtime and Android cross-build in [CI run 49433110570](../../actions/runs/49433110570). Wave 10 CI pending. Trusted in-process callbacks only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
 
 ## Quickstart
 
@@ -89,6 +89,50 @@ flowchart LR
   C[Trusted axioms] --> D[Rule verification]
   D --> E[Provenance]
 ```
+
+## Persistent Memory
+
+[**SQLite reference adapter**](memory/store.py) · [**Recovery contract**](docs/WAVE-05.md)
+
+```sh
+python3 -m unittest discover -s tests_py -v
+```
+
+Local transactional event journal, deterministic checkpoint, recovery replay and crash tests. Rust scheduler wiring and PostgreSQL remain open.
+
+## Security & Budget
+
+[**Threat model**](docs/WAVE-06.md) · [**Policy and process adapter**](security/runtime.py)
+
+Explicit capability and approval checks, atomic budget reservations, bounded audit and trusted Linux process cancellation. Native isolation is denied when required and unavailable. No untrusted code sandbox.
+
+## DAG Studio
+
+[**Open Studio source**](studio/index.html) · [**Studio guide**](docs/WAVE-07.md)
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory studio
+```
+
+Local graph workspace: add/edit/remove nodes and edges, view SVG and accessible timeline, validate cycles and export canonical IR. No task execution.
+
+## SDK / REST / MCP
+
+[**Local interface guide**](docs/WAVE-08.md) · [**OpenAPI v1**](docs/openapi-v1.json) · [**Python SDK**](sdk/python) · [**TypeScript SDK**](sdk/typescript)
+
+Read-only interfaces use the compiled Rust core. Local REST is loopback-only. MCP implements a bounded stateless 2026-07-28 stdio subset, not a certified general server.
+
+## Native targets & Federation
+
+[**Platform guide**](docs/WAVE-09.md) · [**Neutral federation manifest**](federation/manifest.json) · [**WASM ABI**](platforms/wasm)
+
+Sequential Linux, Windows and cross-target checks. Local contract adapter only; native device and remote consumer acceptance remain separate gates.
+
+## Benchmark & Release Candidate
+
+[**Benchmark and packaging guide**](docs/WAVE-10.md) · [**Release gate**](docs/RELEASE-GATE.md)
+
+Bounded benchmark, stress/mutation tests, deterministic source archive and source inventory. Offline SDK candidate packages only. Full security, licensing and release acceptance remain open.
 
 ## Status / Stand
 

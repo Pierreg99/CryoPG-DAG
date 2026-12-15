@@ -24,3 +24,27 @@ Eine Lease reserviert einen Slot bis zur bestätigten Beendigung. Prioritäten w
 ## Lektion 04 — Agenten- und Beweisgraphen
 
 Jede Arbeitsaufgabe benötigt eine erlaubte Fähigkeit und einen direkten Genehmigungsvorgänger. Die Genehmigung wird vor dem Callback erneut geprüft. Ein Beweis verwendet vertrauenswürdige Axiome und explizite Horn-Regeln; jede Ableitung muss exakt ihre verifizierten Voraussetzungen besitzen. Herkunftsdaten speichern Regel und Elternknoten. Kein externer Agent, keine allgemeine Beweismaschine. Übung: `cargo test --locked --offline --test agent_proof`.
+
+## Lektion 05 — Persistente Zustände
+
+SQLite speichert Zustandsänderung und Ereignis in einer Transaktion. Revisionsprüfung verhindert veraltete Änderungen; identische Ereignisse sind wiederholbar. Der Checkpoint enthält einen SHA-256-Prüfwert. Wiederanlauf vergleicht Journal und gespeicherten Zustand; laufende Aufgaben bleiben ungeklärt und werden nicht automatisch erneut ausgeführt. Übung: `python3 -m unittest discover -s tests_py -v`. Rust-Anbindung und PostgreSQL sind offen.
+
+## Lektion 06 — Sicherheitsgrenzen
+
+Nur fest konfigurierte und genehmigte Aktionen dürfen starten. Eine atomare Reservierung begrenzt Kostenmodelleinheiten und Parallelität. Der Linux-Adapter beendet vertrauenswürdige Prozessgruppen bei Fristüberschreitung; er ist keine OS-Sandbox. Ist Isolation erforderlich, wird die Ausführung verweigert. Übung: `python3 -m unittest discover -s tests_py -v`.
+
+## Lektion 07 — DAG Studio
+
+Starte lokal `python3 -m http.server 8000 --bind 127.0.0.1 --directory studio`. Bearbeite Knoten und Kanten, prüfe die Zeittabelle und exportiere CRYODAG 1. Der Editor begrenzt die Graphgröße und führt keine Aufgaben aus. Ein Zyklus oder ungültiger Import wird abgewiesen. Browserprüfung: `python3 scripts/browser_smoke.py`.
+
+## Lektion 08 — SDK und Schnittstellen
+
+Die SDKs verwenden den echten kompilierten Rust-Kern. REST ist auf Loopback und reine Analyse begrenzt. MCP verwendet pro Anfrage versionierte Metadaten und bietet ausschließlich dag_analyze. Kein externer Dienst und keine vollständige Protokollzertifizierung. Die Reproduktionsbefehle stehen in `docs/WAVE-08.md`.
+
+## Lektion 09 — Plattformen und Federation
+
+Die Plattformprüfung arbeitet sequenziell. Ein kleiner WASM-ABI ruft den Rust-Kern auf; Android-Cross-Builds ersetzen keinen Gerätetest. Das neutrale Federation-Manifest prüft Versionen und erlaubt ausschließlich Graphanalyse. Befehle: `docs/WAVE-09.md`.
+
+## Lektion 10 — Benchmark und Release-Abnahme
+
+Miss fünf Proben je Graphgröße mit `cargo run --locked --offline --release --example benchmark`. Prüfe Stress- und Mutationstests. Erzeuge zwei identische Quellarchive; die SBOM erfasst nur versionierte Quellen. Ein grüner Testlauf ersetzt keine Rechteprüfung, OS-Isolation oder Produktionsfreigabe. Die offenen Prüfpunkte stehen in `docs/RELEASE-GATE.md`.

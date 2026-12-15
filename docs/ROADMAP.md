@@ -1,6 +1,6 @@
 # OMEGA — 100 prioritized phases
 
-20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 local agent/proof source delivered, CI pending. Waves 05–10 remain planned. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
+20 domains, 10 sequential waves. Each phase requires artifact evidence and applicable test evidence. Wave 01 accepted on its tested tree (13 tests, release build, demo; run 49420885806). Wave 02 accepted (30 tests, release and CLI checks; run 49421726752). Wave 03 CI accepted 43 tests (run 49430987192); 7 phases accepted, 3 partial (025, 026, 029). Wave 04 CI accepted (56 tests; run 49431228273), 8 phases accepted and 2 partial (033, 039). Wave 05 CI accepted 68 cumulative tests (run 49431452285), 8 phases accepted in SQLite scope; PostgreSQL and integrated persistence remain open. Wave 06 CI accepted 80 cumulative tests (run 49431738816); 7 phases accepted, 056 partial, 057/058 open. Wave 07 accepted 88 tests + browser E2E (run 49432062766), 9 phases accepted, 070 partial. Wave 08 accepted 97 tests + browser E2E (run 49432460891), 8 phases accepted, 078/079 partial. Wave 09 platform CI passed after CRLF fix (run 49433110570); 6 phases accepted, 3 partial, remote consumer integration open. Wave 10 benchmark and release-candidate checks delivered, CI pending. Each wave depends on the preceding wave's acceptance; no concurrent provider workloads by default.
 
 ## Wave 01
 
@@ -43,81 +43,81 @@
 
 ## Wave 04
 
-- [ ] 031 — Agent task contract
-- [ ] 032 — Agent capability manifest
-- [ ] 033 — Agent DAG dispatch
-- [ ] 034 — Approval nodes
-- [ ] 035 — Reasoning graph contract
-- [ ] 036 — Proof node schema
-- [ ] 037 — Proof verification
-- [ ] 038 — Provenance records
-- [ ] 039 — Symbolic adapter
-- [ ] 040 — Agent and proof tests
+- [x] 031 — Agent task contract
+- [x] 032 — Agent capability manifest
+- [ ] 033 — Agent DAG dispatch (partial: local implementation verified)
+- [x] 034 — Approval nodes
+- [x] 035 — Reasoning graph contract
+- [x] 036 — Proof node schema
+- [x] 037 — Proof verification
+- [x] 038 — Provenance records
+- [ ] 039 — Symbolic adapter (partial: local implementation verified)
+- [x] 040 — Agent and proof tests
 
 ## Wave 05
 
-- [ ] 041 — State schema
-- [ ] 042 — SQLite adapter
-- [ ] 043 — Transactional writes
-- [ ] 044 — Checkpoint format
-- [ ] 045 — Recovery replay
-- [ ] 046 — Idempotency
-- [ ] 047 — Crash tests
+- [x] 041 — State schema
+- [x] 042 — SQLite adapter
+- [x] 043 — Transactional writes
+- [x] 044 — Checkpoint format
+- [x] 045 — Recovery replay
+- [x] 046 — Idempotency
+- [x] 047 — Crash tests
 - [ ] 048 — PostgreSQL adapter
-- [ ] 049 — Migration tests
+- [x] 049 — Migration tests
 - [ ] 050 — Persistence acceptance
 
 ## Wave 06
 
-- [ ] 051 — Threat model
-- [ ] 052 — Policy engine
-- [ ] 053 — Capability checks
-- [ ] 054 — Budget reservations
-- [ ] 055 — Quota enforcement
-- [ ] 056 — OS process isolation
+- [x] 051 — Threat model
+- [x] 052 — Policy engine
+- [x] 053 — Capability checks
+- [x] 054 — Budget reservations
+- [x] 055 — Quota enforcement
+- [ ] 056 — OS process isolation (partial: trusted process-group control verified)
 - [ ] 057 — Filesystem isolation
 - [ ] 058 — Network deny policy
-- [ ] 059 — Audit events
-- [ ] 060 — Security adversarial tests
+- [x] 059 — Audit events
+- [x] 060 — Security adversarial tests
 
 ## Wave 07
 
-- [ ] 061 — Studio graph model
-- [ ] 062 — Interactive graph canvas
-- [ ] 063 — Node editor
-- [ ] 064 — Edge editing
-- [ ] 065 — Validation overlays
-- [ ] 066 — Timeline
-- [ ] 067 — Critical path view
-- [ ] 068 — Import/export UI
-- [ ] 069 — Browser E2E
-- [ ] 070 — Accessibility
+- [x] 061 — Studio graph model
+- [x] 062 — Interactive graph canvas
+- [x] 063 — Node editor
+- [x] 064 — Edge editing
+- [x] 065 — Validation overlays
+- [x] 066 — Timeline
+- [x] 067 — Critical path view
+- [x] 068 — Import/export UI
+- [x] 069 — Browser E2E
+- [ ] 070 — Accessibility (partial: labels/timeline, independent audit open)
 
 ## Wave 08
 
-- [ ] 071 — Rust SDK API
-- [ ] 072 — Python SDK
-- [ ] 073 — TypeScript SDK
-- [ ] 074 — CLI file input
-- [ ] 075 — CLI validation
-- [ ] 076 — REST schema
-- [ ] 077 — REST server
-- [ ] 078 — MCP protocol adapter
-- [ ] 079 — SDK packaging
-- [ ] 080 — Interoperability tests
+- [x] 071 — Rust SDK API
+- [x] 072 — Python SDK
+- [x] 073 — TypeScript SDK
+- [x] 074 — CLI file input
+- [x] 075 — CLI validation
+- [x] 076 — REST schema
+- [x] 077 — REST server
+- [ ] 078 — MCP protocol adapter (partial: local modern stdio subset verified)
+- [ ] 079 — SDK packaging (partial: npm dry run verified)
+- [x] 080 — Interoperability tests
 
 ## Wave 09
 
-- [ ] 081 — Linux runtime
-- [ ] 082 — Windows runtime
-- [ ] 083 — Android runtime
-- [ ] 084 — Web/WASM runtime
-- [ ] 085 — Native build matrix
-- [ ] 086 — Federation manifest
-- [ ] 087 — Version compatibility
-- [ ] 088 — Public contract adapter
+- [x] 081 — Linux runtime
+- [x] 082 — Windows runtime
+- [ ] 083 — Android runtime (partial: aarch64 NDK cross-build verified, device execution open)
+- [ ] 084 — Web/WASM runtime (partial: bounded integer ABI runtime verified)
+- [x] 085 — Native build matrix
+- [x] 086 — Federation manifest
+- [x] 087 — Version compatibility
+- [x] 088 — Public contract adapter
 - [ ] 089 — Cross-repo integration tests
-- [ ] 090 — Platform acceptance
+- [ ] 090 — Platform acceptance (partial: device and full runtime acceptance open)
 
 ## Wave 10
 
