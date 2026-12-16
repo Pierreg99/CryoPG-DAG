@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="72" viewBox="0 0 246 72" role="img" aria-labelledby="title desc">
+<title id="title">HANDOVER</title><desc id="desc">Betrieb &amp; Wartung — navigation</desc>
+<rect x="1" y="1" width="244" height="70" rx="12" fill="#080D26" stroke="#9898FF" stroke-width="1.5"/>
+<rect x="12" y="13" width="44" height="46" rx="9" fill="#1B1F49"/>
+<path d="M2 3H20V18H2ZM6 22H16M11 18V22M6 8H16M6 12H12" transform="translate(22 24)" fill="none" stroke="#9898FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="30" fill="#E8EBFF" font-family="system-ui,sans-serif" font-size="13" font-weight="700">HANDOVER</text>
+<text x="66" y="47" fill="#C4CFEF" font-family="system-ui,sans-serif" font-size="10.5">Betrieb &amp; Wartung</text>
+<path d="M225 31l5 5-5 5" fill="none" stroke="#9898FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
