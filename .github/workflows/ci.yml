@@ -16,7 +16,10 @@ jobs:
         with:
           persist-credentials: false
       - run: rustc --version && cargo --version
-      - run: cargo test --locked --offline --all-targets
+      - name: Rust regression including strict native fixture
+        env:
+          CRYODAG_REQUIRE_NATIVE: '1'
+        run: cargo test --locked --offline --all-targets -- --nocapture
       - run: cargo build --locked --offline --release
       - run: cargo run --locked --offline -- demo
 

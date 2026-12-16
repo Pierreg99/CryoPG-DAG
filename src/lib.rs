@@ -153,3 +153,7 @@ pub mod proof;
 
 /// Stable v1 analysis facade for local SDKs.
 pub mod api;
+
+/// Trusted leaf-process lifecycle integration, available only on Linux.
+#[cfg(target_os = "linux")]
+pub mod process_runtime;

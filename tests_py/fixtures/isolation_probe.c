@@ -8,6 +8,12 @@
 #include <unistd.h>
 int main(int argc, char **argv) {
     if (argc == 2 && strcmp(argv[1], "ready") == 0) return 0;
+    if (argc == 3 && strcmp(argv[1], "tree") == 0) {
+        pid_t child = fork();
+        if (child < 0) return 19;
+        sleep(8);
+        return 0;
+    }
     if (argc != 4) return 10;
     char ns[256];
     ssize_t n = readlink("/proc/self/ns/net", ns, sizeof(ns)-1);
