@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="72" viewBox="0 0 246 72" role="img" aria-labelledby="title desc">
+<title id="title">ROADMAP</title><desc id="desc">100 Phasen · 10 Waves — navigation</desc>
+<rect x="1" y="1" width="244" height="70" rx="12" fill="#080D26" stroke="#9898FF" stroke-width="1.5"/>
+<rect x="12" y="13" width="44" height="46" rx="9" fill="#1B1F49"/>
+<path d="M3 4H19V18H3ZM7 1V7M15 1V7M7 11H15M7 15H12" transform="translate(22 24)" fill="none" stroke="#9898FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="66" y="30" fill="#E8EBFF" font-family="system-ui,sans-serif" font-size="13" font-weight="700">ROADMAP</text>
+<text x="66" y="47" fill="#C4CFEF" font-family="system-ui,sans-serif" font-size="10.5">100 Phasen · 10 Waves</text>
+<path d="M225 31l5 5-5 5" fill="none" stroke="#9898FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

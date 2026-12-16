@@ -1,15 +1,26 @@
 ![CryoPG DAG Omega](assets/omega.svg)
 
-# CryoPG-DAG OMEGA
+# DAG-OM · CryoPG-DAG OMEGA
 
-[**Quickstart / Schnellstart**](#quickstart) · [**Roadmap 100**](docs/ROADMAP.md) · [**Masterclass DE**](docs/masterclass/DE.md) · [**Masterclass EN**](docs/masterclass/EN.md) · [**Agent profiles**](docs/AGENTS.md) · [**CI**](../../actions)
+[Quickstart / Schnellstart](#quickstart) · [Architecture / Architektur](docs/ADR-001.md) · [Agent profiles](docs/AGENTS.md)
+
+## Project cockpit / Projekt-Cockpit
+
+[![PROGRESS — Fortschritt · 80/100](assets/cta/progress.svg)](docs/PROGRESS.md) [![ROADMAP — 100 Phasen · 10 Waves](assets/cta/roadmap.svg)](docs/ROADMAP.md) [![PLAN — Entwicklungsplan](assets/cta/plan.svg)](docs/PLAN.md)
+
+[![HANDOFF — Engineering-Übergabe](assets/cta/handoff.svg)](docs/HANDOFF.md) [![HANDOVER — Betrieb & Wartung](assets/cta/handover.svg)](docs/HANDOVER.md) [![CI EVIDENCE — Tests & Nachweise](assets/cta/ci.svg)](https://github.com/Pierreg99/DAG-OM/actions/runs/49442507247)
+
+[![MASTERCLASS DE — Deutsche Anleitung](assets/cta/de.svg)](docs/masterclass/DE.md) [![MASTERCLASS EN — English guide](assets/cta/en.svg)](docs/masterclass/EN.md) [![RELEASE GATE — Sicherheit · Freigabe](assets/cta/security.svg)](docs/RELEASE-GATE.md)
+
+Text navigation / Textnavigation: [PROGRESS](docs/PROGRESS.md) · [ROADMAP](docs/ROADMAP.md) · [PLAN](docs/PLAN.md) · [HANDOFF](docs/HANDOFF.md) · [HANDOVER](docs/HANDOVER.md) · [CI EVIDENCE](https://github.com/Pierreg99/DAG-OM/actions/runs/49442507247) · [MASTERCLASS DE](docs/masterclass/DE.md) · [MASTERCLASS EN](docs/masterclass/EN.md) · [RELEASE GATE](docs/RELEASE-GATE.md).
+
 
 <img src="assets/core.svg" width="44" alt="Graph core"> <img src="assets/guard.svg" width="44" alt="Validation">
 
 **DE:** Ein begrenzter deterministischer DAG-Kern für Abhängigkeitsplanung.  
 **EN:** A bounded deterministic DAG core for dependency planning.
 
-> Wave 10 engineering preview. Wave 09 passed 102 Linux tests, browser E2E, 59 native Windows Rust tests, WASM runtime and Android cross-build in [CI run 49433110570](../../actions/runs/49433110570). Wave 10 passed [CI run 49433457466](../../actions/runs/49433457466): 106 Linux tests plus browser, 63 Windows Rust tests, WASM runtime, Android cross-build and offline release checks. 80/100 scoped phases accepted; 20 remain open or partial. Native isolation fixture passed in [run 49436006789](../../actions/runs/49436006789). Trusted in-process callbacks and bounded trusted Linux process control only; no untrusted task execution, OS sandbox, external provider or production release is claimed.
+> **Engineering preview / Entwicklungsvorschau · 80/100 scoped phases accepted.** Latest verified source: `e6f96df5` ([CI 49442507247](https://github.com/Pierreg99/DAG-OM/actions/runs/49442507247)): 125 Linux test executions, 63 Windows Rust tests, four successful jobs, browser E2E, WASM runtime and Android cross-build. Native Rust filesystem/network and eventual fixture process-tree cleanup verified. No general untrusted-code certification, synchronous descendant drainage, Android device test or production release. [Evidence / Nachweise](docs/PROGRESS.md).
 
 ## Quickstart
 
@@ -65,7 +76,7 @@ flowchart LR
 
 [**Wave 03 contract / evidence**](docs/WAVE-03.md) · [**Runtime tests**](tests/scheduler.rs)
 
-Deterministic priority queue, bounded leases, dependency failure propagation, retry delays and trusted in-process parallel callbacks. Cancellation and deadlines are acknowledgement-based, not hard termination.
+Deterministic priority queue, bounded leases, dependency failure propagation, retry delays and trusted in-process parallel callbacks. In-process cancellation is acknowledgement-based; the Linux process adapter additionally kills direct children on cancellation/deadline. Native fixture descendant disappearance is verified, not synchronous process-tree drainage.
 
 ```mermaid
 flowchart LR
@@ -104,7 +115,7 @@ Local transactional event journal, deterministic checkpoint, recovery replay and
 
 [**Threat model**](docs/WAVE-06.md) · [**Policy and process adapter**](security/runtime.py)
 
-Explicit capability and approval checks, atomic budget reservations, bounded audit and trusted Linux process cancellation. Native isolation is denied when required and unavailable. The opt-in [namespace adapter](docs/NATIVE-ISOLATION.md) passed its dedicated root/network fixture; no untrusted-code sandbox certification. [Rust process runtime](docs/PROCESS-RUNTIME.md) passed eight direct-child tests in [run 49437302689](../../actions/runs/49437302689); direct Rust namespace adapter candidate pending.
+Explicit capability and approval checks, atomic budget reservations, bounded audit and trusted Linux process cancellation. Native isolation is denied when required and unavailable. The opt-in [namespace adapter](docs/NATIVE-ISOLATION.md) passed its dedicated root/network fixture; no untrusted-code sandbox certification. [Rust process runtime](docs/PROCESS-RUNTIME.md) passed eight direct-child tests in [run 49437302689](../../actions/runs/49437302689); direct Rust namespace fixture tests passed in [run 49442507247](https://github.com/Pierreg99/DAG-OM/actions/runs/49442507247). General process-tree drainage and independent review remain open.
 
 ## DAG Studio
 
@@ -133,6 +144,29 @@ Sequential Linux, Windows and cross-target checks. Local contract adapter only; 
 [**Benchmark and packaging guide**](docs/WAVE-10.md) · [**Release gate**](docs/RELEASE-GATE.md)
 
 Bounded benchmark, stress/mutation tests, deterministic source archive and source inventory. Offline SDK candidate packages only. Full security, licensing and release acceptance remain open.
+
+## Progress / Fortschritt
+
+![80 of 100 phases accepted; 20 partial or open](assets/cta/status.svg)
+
+| Wave | Scope / Bereich | Accepted / Abgenommen |
+|---|---|---:|
+| 01 | Graph core | 10/10 |
+| 02 | Graph IR | 10/10 |
+| 03 | Scheduler | 7/10 |
+| 04 | Agent & proof | 8/10 |
+| 05 | Persistence | 8/10 |
+| 06 | Security | 9/10 |
+| 07 | Studio | 9/10 |
+| 08 | SDK / MCP | 8/10 |
+| 09 | Platforms | 6/10 |
+| 10 | Release | 5/10 |
+
+Formal phase acceptance remains separate from individual passing tests. [Detailed progress](docs/PROGRESS.md) · [Remaining work](docs/PLAN.md) · [Handoff](docs/HANDOFF.md) · [Handover](docs/HANDOVER.md).
+
+## Security and license / Sicherheit und Lizenz
+
+The release gate is blocked. No project license is assigned in the repository; public visibility is not a license grant. / Die Release-Freigabe bleibt blockiert. Öffentliche Sichtbarkeit ist keine Lizenzfreigabe. No automatic merges, deployments or paid provider calls. / Keine automatischen Merges, Deployments oder nicht autorisierten kostenpflichtigen Aufrufe.
 
 ## Status / Stand
 
